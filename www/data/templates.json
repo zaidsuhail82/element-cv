@@ -1,0 +1,1209 @@
+{
+ "v": 1,
+ "templates": [
+  {
+   "id": "uk1",
+   "name": "UK CV",
+   "region": "UK",
+   "pages": 1,
+   "desc": "Clean A4 CV with underlined headings. Good for most jobs and early careers.",
+   "style": {
+    "font": "Inter",
+    "page": "A4",
+    "accent": "#1f3a5f",
+    "headingStyle": "underline",
+    "skillsStyle": "lines",
+    "nameAccent": true
+   },
+   "cv": {
+    "header": {
+     "name": "Alex Morgan",
+     "title": "Project Coordinator",
+     "status": "Full right to work in the UK",
+     "contacts": [
+      {
+       "text": "London, UK",
+       "url": ""
+      },
+      {
+       "text": "07700 900123",
+       "url": "tel:+447700900123"
+      },
+      {
+       "text": "alex.morgan@email.com",
+       "url": "mailto:alex.morgan@email.com"
+      }
+     ],
+     "links": [
+      {
+       "label": "LinkedIn",
+       "text": "linkedin.com/in/alexmorgan",
+       "url": "https://www.linkedin.com/in/alexmorgan"
+      }
+     ],
+     "photo": ""
+    },
+    "sections": [
+     {
+      "id": "s1",
+      "type": "text",
+      "heading": "Profile",
+      "tip": "3 or 4 lines. Say who you are, what you are best at and the job you want. Put one or two real numbers in bold.",
+      "text": "Project coordinator with **5 years** of experience running office moves, system roll outs and supplier contracts for teams of up to 60 people. I keep projects on time and on budget, and I am known for clear updates and calm problem solving. Now looking for a Project Manager role."
+     },
+     {
+      "id": "s2",
+      "type": "skills",
+      "heading": "Key Skills",
+      "tip": "Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.",
+      "rows": [
+       {
+        "label": "Projects",
+        "items": "Planning, risk logs, budgets, **stakeholder updates**, Agile and Waterfall"
+       },
+       {
+        "label": "Tools",
+        "items": "Microsoft 365, **Excel** (pivot tables, XLOOKUP), Jira, Asana, Power BI"
+       },
+       {
+        "label": "People",
+        "items": "Supplier management, training new starters, running meetings"
+       }
+      ]
+     },
+     {
+      "id": "s3",
+      "type": "entries",
+      "heading": "Experience",
+      "tip": "Latest job first. Start each bullet with an action word like led, built, cut or grew, and add a number where you can.",
+      "items": [
+       {
+        "title": "Project Coordinator",
+        "dates": "Mar 2022 – Present",
+        "subtitle": "Brightline Logistics Ltd",
+        "meta": "London",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Coordinated the move of 3 offices and 180 staff with **zero lost working days**, working with IT, facilities and 9 suppliers.",
+         "Built a project tracker in Excel and Power BI that cut weekly reporting time by **4 hours**.",
+         "Managed a **£250k** equipment budget and finished the year **6% under budget**.",
+         "Wrote short weekly updates for directors, which helped them make decisions faster."
+        ]
+       },
+       {
+        "title": "Operations Assistant",
+        "dates": "Sep 2019 – Feb 2022",
+        "subtitle": "Northgate Housing",
+        "meta": "Croydon",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Answered 40+ customer and supplier requests a day by phone and email, with a **98%** satisfaction score.",
+         "Set up a shared booking system that ended double bookings of meeting rooms.",
+         "Trained 6 new starters on our processes and systems."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s4",
+      "type": "entries",
+      "heading": "Education",
+      "tip": "Latest first. Add your grade if it helps you. Once you have a degree and some work history, school results can go.",
+      "items": [
+       {
+        "title": "BA (Hons) Business Management",
+        "dates": "2016 – 2019",
+        "subtitle": "University of Leeds",
+        "meta": "Leeds",
+        "tech": "",
+        "note": "Grade: 2:1. Dissertation on how remote teams stay productive.",
+        "links": [],
+        "bullets": []
+       }
+      ]
+     },
+     {
+      "id": "s5",
+      "type": "list",
+      "heading": "Certifications",
+      "tip": "Name of the certificate, who gave it and the year.",
+      "items": [
+       {
+        "text": "**PRINCE2 Foundation**, AXELOS (2023)"
+       },
+       {
+        "text": "**APM Project Fundamentals Qualification**, Association for Project Management (2022)"
+       }
+      ]
+     },
+     {
+      "id": "s6",
+      "type": "list",
+      "heading": "Additional Information",
+      "tip": "Driving licence, volunteering or anything else that helps your case.",
+      "items": [
+       {
+        "text": "Languages: English (native), Spanish (conversational)"
+       },
+       {
+        "text": "Full UK driving licence"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "UK CV tips: 2 pages is normal, and 1 page is fine early in your career. Use A4 paper. Leave out a photo, your age, date of birth and marital status. Add your right to work if an employer may ask.",
+   "paper": "A4"
+  },
+  {
+   "id": "uk2",
+   "name": "UK CV",
+   "region": "UK",
+   "pages": 2,
+   "desc": "Bold A4 CV with tag headings and skill boxes. For experienced people with more to show.",
+   "style": {
+    "font": "Inter",
+    "page": "A4",
+    "accent": "#2d4c53",
+    "headingStyle": "tag",
+    "skillsStyle": "boxes"
+   },
+   "cv": {
+    "header": {
+     "name": "Alex Morgan",
+     "title": "Project Manager",
+     "status": "Full right to work in the UK",
+     "contacts": [
+      {
+       "text": "London, UK",
+       "url": ""
+      },
+      {
+       "text": "07700 900123",
+       "url": "tel:+447700900123"
+      },
+      {
+       "text": "alex.morgan@email.com",
+       "url": "mailto:alex.morgan@email.com"
+      }
+     ],
+     "links": [
+      {
+       "label": "LinkedIn",
+       "text": "linkedin.com/in/alexmorgan",
+       "url": "https://www.linkedin.com/in/alexmorgan"
+      }
+     ],
+     "photo": ""
+    },
+    "sections": [
+     {
+      "id": "s7",
+      "type": "text",
+      "heading": "Profile",
+      "tip": "3 or 4 lines. Say who you are, what you are best at and the job you want. Put one or two real numbers in bold.",
+      "text": "Project manager with **9 years** of experience leading IT, property and change projects worth up to **£2M**. I plan carefully, keep people informed and fix problems early. I have led teams of up to 12 and worked with boards, suppliers and front line staff. Looking for a Senior Project Manager role where I can lead bigger change."
+     },
+     {
+      "id": "s8",
+      "type": "skills",
+      "heading": "Key Skills",
+      "tip": "Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.",
+      "rows": [
+       {
+        "label": "Delivery",
+        "items": "**Project planning**, budgets up to £2M, risk and issue logs, change control, benefits tracking"
+       },
+       {
+        "label": "Methods",
+        "items": "PRINCE2, **Agile** (Scrum and Kanban), Waterfall, lean process improvement"
+       },
+       {
+        "label": "Tools",
+        "items": "MS Project, Jira, Confluence, **Excel**, Power BI, SharePoint, Smartsheet"
+       },
+       {
+        "label": "Leadership",
+        "items": "Team leadership, supplier contracts, stakeholder management, coaching, board reports"
+       }
+      ]
+     },
+     {
+      "id": "s9",
+      "type": "entries",
+      "heading": "Experience",
+      "tip": "Latest job first. Start each bullet with an action word like led, built, cut or grew, and add a number where you can.",
+      "items": [
+       {
+        "title": "Project Manager",
+        "dates": "Jan 2021 – Present",
+        "subtitle": "Brightline Logistics Ltd",
+        "meta": "London",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Led a **£1.8M** warehouse system roll out across 4 sites, delivered 2 weeks early with no stock loss.",
+         "Ran a team of 8 across IT, operations and finance, and 5 external suppliers.",
+         "Cut order processing time by **22%** by mapping and fixing slow steps with front line staff.",
+         "Set up a monthly benefits report for the board, which helped win funding for 2 more projects.",
+         "Mentored 3 project coordinators, 2 of whom were promoted."
+        ]
+       },
+       {
+        "title": "Project Coordinator",
+        "dates": "Mar 2018 – Dec 2020",
+        "subtitle": "Brightline Logistics Ltd",
+        "meta": "London",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Coordinated the move of 3 offices and 180 staff with **zero lost working days**.",
+         "Built a project tracker in Excel and Power BI that cut weekly reporting time by **4 hours**.",
+         "Managed a **£250k** equipment budget and finished **6% under budget**."
+        ]
+       },
+       {
+        "title": "Operations Assistant",
+        "dates": "Sep 2016 – Feb 2018",
+        "subtitle": "Northgate Housing",
+        "meta": "Croydon",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Answered 40+ customer and supplier requests a day, with a **98%** satisfaction score.",
+         "Set up a shared booking system that ended double bookings of meeting rooms.",
+         "Trained 6 new starters on our processes and systems."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s10",
+      "type": "entries",
+      "heading": "Key Projects",
+      "tip": "Say what you made, the tools you used and the result. Add a link so they can see it.",
+      "items": [
+       {
+        "title": "Warehouse Management System Roll Out",
+        "dates": "2022 – 2023",
+        "subtitle": "Brightline Logistics Ltd",
+        "meta": "",
+        "tech": "MS Project, Jira, Power BI",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Replaced a 15 year old stock system at 4 sites while keeping every site open.",
+         "Planned 3 test rounds with staff and found **40+** issues before go live."
+        ]
+       },
+       {
+        "title": "Customer Portal Launch",
+        "dates": "2021",
+        "subtitle": "Brightline Logistics Ltd",
+        "meta": "",
+        "tech": "Agile, Confluence, Smartsheet",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Launched an online portal that let customers track orders, which cut calls to the help desk by **30%**."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s11",
+      "type": "entries",
+      "heading": "Education",
+      "tip": "Latest first. Add your grade if it helps you. Once you have a degree and some work history, school results can go.",
+      "items": [
+       {
+        "title": "BA (Hons) Business Management",
+        "dates": "2013 – 2016",
+        "subtitle": "University of Leeds",
+        "meta": "Leeds",
+        "tech": "",
+        "note": "Grade: 2:1. Dissertation on how remote teams stay productive.",
+        "links": [],
+        "bullets": []
+       },
+       {
+        "title": "A Levels",
+        "dates": "2011 – 2013",
+        "subtitle": "St Mary's College",
+        "meta": "Croydon",
+        "tech": "",
+        "note": "Business (A), Maths (B), English Literature (B)",
+        "links": [],
+        "bullets": []
+       }
+      ]
+     },
+     {
+      "id": "s12",
+      "type": "list",
+      "heading": "Certifications",
+      "tip": "Name of the certificate, who gave it and the year.",
+      "items": [
+       {
+        "text": "**PRINCE2 Practitioner**, AXELOS (2021)"
+       },
+       {
+        "text": "**Certified ScrumMaster (CSM)**, Scrum Alliance (2020)"
+       },
+       {
+        "text": "**APM Project Fundamentals Qualification**, Association for Project Management (2018)"
+       }
+      ]
+     },
+     {
+      "id": "s13",
+      "type": "entries",
+      "heading": "Volunteering",
+      "tip": "Driving licence, volunteering or anything else that helps your case.",
+      "items": [
+       {
+        "title": "Volunteer Treasurer",
+        "dates": "2019 – Present",
+        "subtitle": "Croydon Food Bank",
+        "meta": "Croydon",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Manage the yearly budget and grant reports, and helped win a **£15k** grant in 2023."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s14",
+      "type": "list",
+      "heading": "Additional Information",
+      "tip": "Driving licence, volunteering or anything else that helps your case.",
+      "items": [
+       {
+        "text": "Languages: English (native), Spanish (conversational)"
+       },
+       {
+        "text": "Full UK driving licence"
+       },
+       {
+        "text": "Interests: 10k running, cooking for friends, local history walks"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "UK CV tips: 2 pages is normal, and 1 page is fine early in your career. Use A4 paper. Leave out a photo, your age, date of birth and marital status. Add your right to work if an employer may ask.",
+   "paper": "A4"
+  },
+  {
+   "id": "us1",
+   "name": "US Résumé",
+   "region": "US",
+   "pages": 1,
+   "desc": "Classic one page résumé on US Letter, centered header and a serif font.",
+   "style": {
+    "font": "Gelasio",
+    "page": "Letter",
+    "accent": "#111111",
+    "headingStyle": "rule",
+    "headerAlign": "center",
+    "skillsStyle": "plain",
+    "size": 10.2,
+    "headerRule": false
+   },
+   "cv": {
+    "header": {
+     "name": "Jordan Lee",
+     "title": "Marketing Manager",
+     "status": "",
+     "contacts": [
+      {
+       "text": "Chicago, IL",
+       "url": ""
+      },
+      {
+       "text": "(312) 555-0147",
+       "url": "tel:+13125550147"
+      },
+      {
+       "text": "jordan.lee@email.com",
+       "url": "mailto:jordan.lee@email.com"
+      }
+     ],
+     "links": [
+      {
+       "label": "LinkedIn",
+       "text": "linkedin.com/in/jordanlee",
+       "url": "https://www.linkedin.com/in/jordanlee"
+      },
+      {
+       "label": "Portfolio",
+       "text": "jordanlee.com",
+       "url": "https://jordanlee.com"
+      }
+     ],
+     "photo": ""
+    },
+    "sections": [
+     {
+      "id": "s15",
+      "type": "text",
+      "heading": "Summary",
+      "tip": "3 or 4 lines. Say who you are, what you are best at and the job you want. Put one or two real numbers in bold.",
+      "text": "Marketing manager with **7 years** of experience growing B2B software brands. Led campaigns that brought in **$3.2M** in sales pipeline. Strong in content, paid search and marketing analytics. Seeking a Senior Marketing Manager role."
+     },
+     {
+      "id": "s16",
+      "type": "entries",
+      "heading": "Experience",
+      "tip": "Latest job first. Start each bullet with an action word like led, built, cut or grew, and add a number where you can.",
+      "items": [
+       {
+        "title": "Marketing Manager",
+        "dates": "Jun 2021 – Present",
+        "subtitle": "Clearwave Software",
+        "meta": "Chicago, IL",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Grew marketing qualified leads by **48%** in 12 months with a new content and paid search plan.",
+         "Managed a **$1.1M** yearly budget and a team of 4.",
+         "Launched 2 products, and each one hit its 90 day revenue goal.",
+         "Built HubSpot and Google Analytics 4 dashboards that sales and leaders use every week."
+        ]
+       },
+       {
+        "title": "Digital Marketing Specialist",
+        "dates": "Aug 2017 – May 2021",
+        "subtitle": "Harbor & Finch Agency",
+        "meta": "Evanston, IL",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Ran paid search and social campaigns for 12 clients with a total budget of **$2M**.",
+         "Cut cost per lead by **31%** by A/B testing ads and landing pages.",
+         "Wrote and edited 60+ blog posts, case studies and emails."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s17",
+      "type": "entries",
+      "heading": "Education",
+      "tip": "Latest first. Add your grade if it helps you. Once you have a degree and some work history, school results can go.",
+      "items": [
+       {
+        "title": "B.S. in Marketing",
+        "dates": "2013 – 2017",
+        "subtitle": "University of Illinois Urbana-Champaign",
+        "meta": "Champaign, IL",
+        "tech": "",
+        "note": "GPA: 3.7/4.0. Dean's List, 6 semesters.",
+        "links": [],
+        "bullets": []
+       }
+      ]
+     },
+     {
+      "id": "s18",
+      "type": "skills",
+      "heading": "Skills",
+      "tip": "Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.",
+      "rows": [
+       {
+        "label": "Marketing",
+        "items": "SEO, paid search, content strategy, email marketing, product launches, **marketing analytics**"
+       },
+       {
+        "label": "Tools",
+        "items": "HubSpot, Google Ads, **GA4**, Salesforce, Canva, Excel"
+       },
+       {
+        "label": "Certifications",
+        "items": "Google Ads Search Certification, HubSpot Inbound Marketing"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "US résumé tips: 1 page if you have less than 10 years of experience. Use US Letter paper. No photo, age or date of birth. Show your city and state, not your full address.",
+   "paper": "Letter"
+  },
+  {
+   "id": "us2",
+   "name": "US Résumé",
+   "region": "US",
+   "pages": 2,
+   "desc": "Two page résumé on US Letter with side bar headings. For 10+ years or technical roles.",
+   "style": {
+    "font": "SourceSans",
+    "page": "Letter",
+    "accent": "#2546a8",
+    "headingStyle": "bar",
+    "skillsStyle": "boxes",
+    "size": 10.4,
+    "accentLinks": true
+   },
+   "cv": {
+    "header": {
+     "name": "Taylor Brooks",
+     "title": "Senior Software Engineer",
+     "status": "U.S. citizen | Open to remote and hybrid roles",
+     "contacts": [
+      {
+       "text": "Austin, TX",
+       "url": ""
+      },
+      {
+       "text": "(512) 555-0182",
+       "url": "tel:+15125550182"
+      },
+      {
+       "text": "taylor.brooks@email.com",
+       "url": "mailto:taylor.brooks@email.com"
+      }
+     ],
+     "links": [
+      {
+       "label": "GitHub",
+       "text": "github.com/taylorbrooks",
+       "url": "https://github.com/taylorbrooks"
+      },
+      {
+       "label": "LinkedIn",
+       "text": "linkedin.com/in/taylorbrooks",
+       "url": "https://www.linkedin.com/in/taylorbrooks"
+      }
+     ],
+     "photo": ""
+    },
+    "sections": [
+     {
+      "id": "s19",
+      "type": "text",
+      "heading": "Summary",
+      "tip": "3 or 4 lines. Say who you are, what you are best at and the job you want. Put one or two real numbers in bold.",
+      "text": "Senior software engineer with **11 years** of experience building web platforms used by millions of people. I design APIs and cloud systems that stay fast and reliable as they grow, and I enjoy mentoring engineers. Looking for a Staff Engineer role on a product team."
+     },
+     {
+      "id": "s20",
+      "type": "skills",
+      "heading": "Technical Skills",
+      "tip": "Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.",
+      "rows": [
+       {
+        "label": "Languages",
+        "items": "**Python**, **TypeScript**, Go, SQL, Java"
+       },
+       {
+        "label": "Backend",
+        "items": "REST and GraphQL APIs, microservices, PostgreSQL, Redis, Kafka"
+       },
+       {
+        "label": "Cloud",
+        "items": "**AWS** (Lambda, ECS, RDS, S3), Terraform, Docker, Kubernetes, CI/CD"
+       },
+       {
+        "label": "Frontend",
+        "items": "React, Next.js, accessibility, web performance"
+       },
+       {
+        "label": "Practices",
+        "items": "System design, code review, testing, incident response, mentoring"
+       }
+      ]
+     },
+     {
+      "id": "s21",
+      "type": "entries",
+      "heading": "Professional Experience",
+      "tip": "Latest job first. Start each bullet with an action word like led, built, cut or grew, and add a number where you can.",
+      "items": [
+       {
+        "title": "Senior Software Engineer",
+        "dates": "Mar 2020 – Present",
+        "subtitle": "Lumen Health",
+        "meta": "Austin, TX",
+        "tech": "Python, Go, AWS, PostgreSQL, Kafka",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Led the redesign of the scheduling API used by **2.4M** patients, cutting response time from 900 ms to **120 ms**.",
+         "Moved 14 services from virtual machines to Kubernetes on AWS and cut hosting costs by **28%**.",
+         "Set up on call guides and alerts that reduced serious incidents from 9 a year to 2.",
+         "Mentored 6 engineers through code reviews and weekly 1:1s. Three were promoted."
+        ]
+       },
+       {
+        "title": "Software Engineer II",
+        "dates": "Jun 2016 – Feb 2020",
+        "subtitle": "Paylane",
+        "meta": "Austin, TX",
+        "tech": "TypeScript, Node.js, React, PostgreSQL",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Built the invoice and payments dashboard used by **40,000** small businesses.",
+         "Added automated tests that raised coverage from 35% to **85%** and cut bugs found after release by half.",
+         "Worked with designers to make the app meet WCAG 2.1 AA accessibility standards."
+        ]
+       },
+       {
+        "title": "Software Engineer",
+        "dates": "Jul 2013 – May 2016",
+        "subtitle": "Brightpath Labs",
+        "meta": "Dallas, TX",
+        "tech": "Java, Spring, MySQL",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Built internal tools for order tracking and reporting used by 300 staff.",
+         "Cut a nightly data job from 6 hours to **45 minutes** by rewriting slow SQL queries."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s22",
+      "type": "entries",
+      "heading": "Projects",
+      "tip": "Say what you made, the tools you used and the result. Add a link so they can see it.",
+      "items": [
+       {
+        "title": "Open Source Rate Limiter",
+        "dates": "2022",
+        "subtitle": "",
+        "meta": "",
+        "tech": "Go, Redis",
+        "note": "",
+        "links": [
+         {
+          "label": "GitHub",
+          "text": "github.com/taylorbrooks/ratelimit",
+          "url": "https://github.com/taylorbrooks/ratelimit"
+         }
+        ],
+        "bullets": [
+         "A small Go library for API rate limits with **1,200+** stars on GitHub."
+        ]
+       },
+       {
+        "title": "Accessible Forms Kit",
+        "dates": "2019",
+        "subtitle": "",
+        "meta": "",
+        "tech": "React, TypeScript",
+        "note": "",
+        "links": [
+         {
+          "label": "Demo",
+          "text": "taylorbrooks.dev/forms",
+          "url": "https://taylorbrooks.dev/forms"
+         }
+        ],
+        "bullets": [
+         "A set of React form parts that work with screen readers and keyboards out of the box."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s23",
+      "type": "entries",
+      "heading": "Education",
+      "tip": "Latest first. Add your grade if it helps you. Once you have a degree and some work history, school results can go.",
+      "items": [
+       {
+        "title": "B.S. in Computer Science",
+        "dates": "2009 – 2013",
+        "subtitle": "The University of Texas at Austin",
+        "meta": "Austin, TX",
+        "tech": "",
+        "note": "GPA: 3.6/4.0",
+        "links": [],
+        "bullets": []
+       }
+      ]
+     },
+     {
+      "id": "s24",
+      "type": "list",
+      "heading": "Certifications",
+      "tip": "Name of the certificate, who gave it and the year.",
+      "items": [
+       {
+        "text": "**AWS Certified Solutions Architect – Associate**, Amazon Web Services (2023)"
+       },
+       {
+        "text": "**Certified Kubernetes Application Developer (CKAD)**, The Linux Foundation (2021)"
+       }
+      ]
+     },
+     {
+      "id": "s25",
+      "type": "list",
+      "heading": "Awards",
+      "tip": "What you won, who gave it and the year.",
+      "items": [
+       {
+        "text": "Engineering Excellence Award, Lumen Health (2022)"
+       },
+       {
+        "text": "Hackathon winner, Austin Startup Week (2018)"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "US résumé tips: 1 page if you have less than 10 years of experience. Use US Letter paper. No photo, age or date of birth. Show your city and state, not your full address.",
+   "paper": "Letter"
+  },
+  {
+   "id": "eu1",
+   "name": "European CV",
+   "region": "EU",
+   "pages": 1,
+   "desc": "Europass style A4 CV with photo, CEFR language levels and side bar headings.",
+   "style": {
+    "font": "Roboto",
+    "page": "A4",
+    "accent": "#0b4f8a",
+    "headingStyle": "bar",
+    "skillsStyle": "lines",
+    "photo": true,
+    "nameAccent": true
+   },
+   "cv": {
+    "header": {
+     "name": "Sofia Novak",
+     "title": "Data Analyst",
+     "status": "Nationality: Czech | Driving licence: B",
+     "contacts": [
+      {
+       "text": "Berlin, Germany",
+       "url": ""
+      },
+      {
+       "text": "+49 30 1234 5678",
+       "url": "tel:+493012345678"
+      },
+      {
+       "text": "sofia.novak@email.com",
+       "url": "mailto:sofia.novak@email.com"
+      }
+     ],
+     "links": [
+      {
+       "label": "LinkedIn",
+       "text": "linkedin.com/in/sofianovak",
+       "url": "https://www.linkedin.com/in/sofianovak"
+      },
+      {
+       "label": "GitHub",
+       "text": "github.com/sofianovak",
+       "url": "https://github.com/sofianovak"
+      }
+     ],
+     "photo": ""
+    },
+    "sections": [
+     {
+      "id": "s26",
+      "type": "text",
+      "heading": "About Me",
+      "tip": "3 or 4 lines. Say who you are, what you are best at and the job you want. Put one or two real numbers in bold.",
+      "text": "Data analyst with **4 years** of experience turning sales and customer data into clear reports and forecasts. I work in English, German and Czech, and I like explaining numbers to people who are not technical."
+     },
+     {
+      "id": "s27",
+      "type": "entries",
+      "heading": "Work Experience",
+      "tip": "Latest job first. Start each bullet with an action word like led, built, cut or grew, and add a number where you can.",
+      "items": [
+       {
+        "title": "Data Analyst",
+        "dates": "03/2022 – Present",
+        "subtitle": "Nordwind Retail GmbH",
+        "meta": "Berlin, Germany",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Built a weekly sales forecast in Python that improved accuracy by **18%**.",
+         "Made 25 Power BI dashboards for store, region and board level users.",
+         "Joined data from 4 systems into one SQL data model, so reports now agree."
+        ]
+       },
+       {
+        "title": "Junior Business Analyst",
+        "dates": "07/2020 – 02/2022",
+        "subtitle": "Vltava Consulting s.r.o.",
+        "meta": "Prague, Czech Republic",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Analysed customer surveys for 8 clients and presented the results in English and Czech.",
+         "Automated monthly Excel reports with Python, saving **2 days** of work each month."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s28",
+      "type": "entries",
+      "heading": "Education and Training",
+      "tip": "Latest first. Add your grade if it helps you. Once you have a degree and some work history, school results can go.",
+      "items": [
+       {
+        "title": "MSc Economics and Data Science",
+        "dates": "10/2018 – 06/2020",
+        "subtitle": "Charles University",
+        "meta": "Prague, Czech Republic",
+        "tech": "",
+        "note": "EQF level 7. Thesis on forecasting demand in retail.",
+        "links": [],
+        "bullets": []
+       },
+       {
+        "title": "BSc Economics",
+        "dates": "10/2015 – 06/2018",
+        "subtitle": "Prague University of Economics and Business",
+        "meta": "Prague, Czech Republic",
+        "tech": "",
+        "note": "EQF level 6",
+        "links": [],
+        "bullets": []
+       }
+      ]
+     },
+     {
+      "id": "s29",
+      "type": "skills",
+      "heading": "Language Skills",
+      "tip": "Use CEFR levels from A1 to C2. C2 is near native and B2 is a good working level.",
+      "rows": [
+       {
+        "label": "Czech",
+        "items": "Mother tongue"
+       },
+       {
+        "label": "English",
+        "items": "**C1** Proficient. Listening C2, reading C1, speaking C1, writing C1"
+       },
+       {
+        "label": "German",
+        "items": "**B2** Independent. Listening B2, reading B2, speaking B2, writing B1"
+       }
+      ]
+     },
+     {
+      "id": "s30",
+      "type": "skills",
+      "heading": "Digital Skills",
+      "tip": "Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.",
+      "rows": [
+       {
+        "label": "Data",
+        "items": "**Python** (pandas, scikit-learn), **SQL**, Power BI, Tableau, Excel"
+       },
+       {
+        "label": "Other",
+        "items": "Git, Jupyter, Google Analytics, Microsoft 365"
+       }
+      ]
+     },
+     {
+      "id": "s31",
+      "type": "list",
+      "heading": "Additional Information",
+      "tip": "Driving licence, volunteering or anything else that helps your case.",
+      "items": [
+       {
+        "text": "**Microsoft Certified: Power BI Data Analyst Associate** (2023)"
+       },
+       {
+        "text": "Volunteer maths tutor for secondary school students, Berlin (2022 – present)"
+       },
+       {
+        "text": "Interests: bouldering, board games, learning Spanish"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "European CV tips: a photo is common but optional, and you can turn it off in Design. Show languages with CEFR levels A1 to C2. Date of birth and nationality are optional. Use A4 paper.",
+   "paper": "A4"
+  },
+  {
+   "id": "eu2",
+   "name": "European CV",
+   "region": "EU",
+   "pages": 2,
+   "desc": "Two page A4 CV with photo and a classic serif font. For senior and academic roles.",
+   "style": {
+    "font": "Crimson",
+    "page": "A4",
+    "accent": "#7a2335",
+    "headingStyle": "underline",
+    "skillsStyle": "plain",
+    "photo": true,
+    "size": 11,
+    "nameSize": 28,
+    "lineHeight": 1.3
+   },
+   "cv": {
+    "header": {
+     "name": "Marco Bianchi",
+     "title": "Mechanical Design Engineer",
+     "status": "Nationality: Italian | Driving licence: B",
+     "contacts": [
+      {
+       "text": "Turin, Italy",
+       "url": ""
+      },
+      {
+       "text": "+39 011 123 4567",
+       "url": "tel:+390111234567"
+      },
+      {
+       "text": "marco.bianchi@email.com",
+       "url": "mailto:marco.bianchi@email.com"
+      }
+     ],
+     "links": [
+      {
+       "label": "LinkedIn",
+       "text": "linkedin.com/in/marcobianchi",
+       "url": "https://www.linkedin.com/in/marcobianchi"
+      }
+     ],
+     "photo": ""
+    },
+    "sections": [
+     {
+      "id": "s32",
+      "type": "text",
+      "heading": "About Me",
+      "tip": "3 or 4 lines. Say who you are, what you are best at and the job you want. Put one or two real numbers in bold.",
+      "text": "Mechanical design engineer with **9 years** of experience in automotive parts, from first sketch to mass production. I design for low cost and easy assembly, and I lead small teams across design, testing and suppliers. I am looking for a lead engineer role in electric vehicles."
+     },
+     {
+      "id": "s33",
+      "type": "entries",
+      "heading": "Work Experience",
+      "tip": "Latest job first. Start each bullet with an action word like led, built, cut or grew, and add a number where you can.",
+      "items": [
+       {
+        "title": "Senior Design Engineer",
+        "dates": "04/2020 – Present",
+        "subtitle": "Ferraro Components S.p.A.",
+        "meta": "Turin, Italy",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Lead a team of 5 engineers designing battery housings for 3 electric car platforms.",
+         "Cut part weight by **14%** with new aluminium designs, saving **€1.2M** a year in material.",
+         "Worked with 6 suppliers in Italy and Germany to bring 2 parts into mass production on time.",
+         "Introduced design reviews with production staff, which halved late design changes."
+        ]
+       },
+       {
+        "title": "Design Engineer",
+        "dates": "09/2016 – 03/2020",
+        "subtitle": "Ferraro Components S.p.A.",
+        "meta": "Turin, Italy",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Designed brake and suspension brackets in CATIA V5 for 4 car models.",
+         "Ran FEA stress tests in ANSYS and cut physical test rounds from 3 to 1.",
+         "Wrote design guides that new engineers still use."
+        ]
+       },
+       {
+        "title": "Graduate Engineer",
+        "dates": "10/2015 – 08/2016",
+        "subtitle": "Alpina Motori S.r.l.",
+        "meta": "Milan, Italy",
+        "tech": "",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Supported the test team with engine mount trials and test reports.",
+         "Made 3D printed prototypes that saved 4 weeks on one project."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s34",
+      "type": "entries",
+      "heading": "Education and Training",
+      "tip": "Latest first. Add your grade if it helps you. Once you have a degree and some work history, school results can go.",
+      "items": [
+       {
+        "title": "MSc Mechanical Engineering",
+        "dates": "09/2013 – 07/2015",
+        "subtitle": "Politecnico di Torino",
+        "meta": "Turin, Italy",
+        "tech": "",
+        "note": "EQF level 7. Final grade 108/110. Thesis on lightweight car body structures.",
+        "links": [],
+        "bullets": []
+       },
+       {
+        "title": "BSc Mechanical Engineering",
+        "dates": "09/2010 – 07/2013",
+        "subtitle": "Politecnico di Torino",
+        "meta": "Turin, Italy",
+        "tech": "",
+        "note": "EQF level 6",
+        "links": [],
+        "bullets": []
+       },
+       {
+        "title": "Erasmus Exchange",
+        "dates": "02/2014 – 07/2014",
+        "subtitle": "Technical University of Munich",
+        "meta": "Munich, Germany",
+        "tech": "",
+        "note": "Courses in vehicle dynamics and composite materials.",
+        "links": [],
+        "bullets": []
+       }
+      ]
+     },
+     {
+      "id": "s35",
+      "type": "entries",
+      "heading": "Key Projects",
+      "tip": "Say what you made, the tools you used and the result. Add a link so they can see it.",
+      "items": [
+       {
+        "title": "EV Battery Housing, Platform E3",
+        "dates": "2021 – 2023",
+        "subtitle": "Ferraro Components S.p.A.",
+        "meta": "",
+        "tech": "CATIA V5, ANSYS, Teamcenter",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Led the design from first concept to mass production of **120,000** housings a year.",
+         "Passed all crash and water tests at the first attempt."
+        ]
+       },
+       {
+        "title": "Low Cost Brake Bracket",
+        "dates": "2018",
+        "subtitle": "Ferraro Components S.p.A.",
+        "meta": "",
+        "tech": "SolidWorks, design for manufacture",
+        "note": "",
+        "links": [],
+        "bullets": [
+         "Cut the part from 4 pieces to 1 casting, saving **€0.80** per car on 300,000 cars a year."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s36",
+      "type": "skills",
+      "heading": "Language Skills",
+      "tip": "Use CEFR levels from A1 to C2. C2 is near native and B2 is a good working level.",
+      "rows": [
+       {
+        "label": "Italian",
+        "items": "Mother tongue"
+       },
+       {
+        "label": "English",
+        "items": "**C1** Proficient. Listening C1, reading C2, speaking C1, writing C1"
+       },
+       {
+        "label": "German",
+        "items": "**B1** Independent. Listening B2, reading B1, speaking B1, writing A2"
+       }
+      ]
+     },
+     {
+      "id": "s37",
+      "type": "skills",
+      "heading": "Digital Skills",
+      "tip": "Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.",
+      "rows": [
+       {
+        "label": "Design",
+        "items": "**CATIA V5**, SolidWorks, Siemens NX, GD&T, design for manufacture"
+       },
+       {
+        "label": "Analysis",
+        "items": "**ANSYS** (FEA), MATLAB, Excel"
+       },
+       {
+        "label": "Other",
+        "items": "PLM (Teamcenter), Microsoft 365, basic Python"
+       }
+      ]
+     },
+     {
+      "id": "s38",
+      "type": "list",
+      "heading": "Publications",
+      "tip": "What you won, who gave it and the year.",
+      "items": [
+       {
+        "text": "Bianchi, M. and Rossi, L. (2019). Lightweight aluminium housings for EV batteries. Paper at the *Turin Automotive Design Forum*."
+       }
+      ]
+     },
+     {
+      "id": "s39",
+      "type": "list",
+      "heading": "Certifications",
+      "tip": "Name of the certificate, who gave it and the year.",
+      "items": [
+       {
+        "text": "**Certified SolidWorks Professional (CSWP)**, Dassault Systèmes (2018)"
+       },
+       {
+        "text": "**Six Sigma Green Belt**, TÜV Italia (2021)"
+       }
+      ]
+     },
+     {
+      "id": "s40",
+      "type": "list",
+      "heading": "Additional Information",
+      "tip": "Driving licence, volunteering or anything else that helps your case.",
+      "items": [
+       {
+        "text": "Volunteer coach, under 12 football team, Turin (2018 – present)"
+       },
+       {
+        "text": "Interests: cycling in the Alps, restoring old motorbikes"
+       }
+      ]
+     }
+    ]
+   },
+   "note": "European CV tips: a photo is common but optional, and you can turn it off in Design. Show languages with CEFR levels A1 to C2. Date of birth and nationality are optional. Use A4 paper.",
+   "paper": "A4"
+  }
+ ]
+}
