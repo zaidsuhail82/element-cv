@@ -55,52 +55,144 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.bar{min-height:58px;display:flex;align-items:center;gap:9px;padding:calc(8px + var(--sat)) 14px 8px;background:#0f1f22;color:#f7f5ef;border-bottom:3px solid var(--amber);position:relative;z-index:5}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:8px;flex:none}
+/* Top bar */
+.bar{min-height:60px;display:flex;align-items:center;gap:8px;padding:calc(8px + var(--sat)) 14px 8px;background:#0f1f22;color:#f7f5ef;border-bottom:3px solid var(--amber);position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
 .logo img{width:36px;height:36px;display:block}
-.logo .lgt{font:400 25px/1 var(--lg);letter-spacing:.04em;text-transform:uppercase;padding-top:3px}
-.bar select{height:36px;border:1px solid #2e4a50;border-radius:6px;background:#172b30;color:#f7f5ef;padding:0 10px;max-width:260px}
+.lgt{display:flex;flex-direction:column;line-height:1}
+.lgt b{font:400 25px/1 var(--lg);letter-spacing:.05em;text-transform:uppercase;font-weight:400;padding-top:2px}
+.lgt small{font:700 9.5px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-top:3px}
+.cvn{display:flex;flex-direction:column;justify-content:center;min-width:0;max-width:320px;padding:2px 12px;margin-left:6px;border:0;border-left:1px solid #2e4a50;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.cvn b{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvn small{font-size:12px;color:#a7bbbd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvn small.dirty{color:var(--amber)}
 .bar .btn{background:#172b30;border-color:#2e4a50;color:#f7f5ef}
 .bar .btn:hover{background:#22393f}
-.ico{width:36px;padding:0!important;display:inline-grid;place-items:center}
-.ico svg{width:18px;height:18px}
+.ico{width:38px;padding:0!important;display:inline-grid;place-items:center}
+.ico svg{width:19px;height:19px}
+.save{display:inline-flex;align-items:center;gap:7px;position:relative}
+.save svg{width:17px;height:17px}
+.save.dirty{border-color:var(--amber)!important}
+.save.dirty::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px #0f1f22}
+.save.ok{color:#7ee2ad!important}
+.save.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.08)}}
 .sp{flex:1}
 .stat{font-size:12.5px;color:#a7bbbd;white-space:nowrap}
 .stat b{color:#fff}
 .mode.seg{display:none}
-.menuwrap{position:relative}
-.menu{position:absolute;top:calc(100% + 8px);left:0;width:300px;max-width:88vw;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-left:4px solid var(--amber);box-shadow:0 14px 40px rgb(0 0 0/.35);padding:12px;z-index:20;display:grid;gap:8px}
-.menu h4{margin:0 0 2px;font:400 17px/1 var(--lg);letter-spacing:.05em;text-transform:uppercase}
-.menu .mi{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent;background:none;text-align:left;width:100%}
-.menu .mi:hover{background:var(--hover);border-color:var(--edge)}
-.menu .mi b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.menu .mi small{color:var(--mute)}
-.menu .row2{display:flex;gap:6px}
-.menu input{flex:1;height:34px;border:1px solid var(--edge);border-radius:6px;background:var(--field);padding:0 9px}
-.menu .empty{color:var(--mute);font-size:13px;margin:0}
-.menu hr{border:0;border-top:1px solid var(--edge);margin:2px 0}
-@media (max-width:980px){.stat.cnt,.bar .sp,.logo .lgt{display:none}}
-@media (max-width:900px){.bar{flex-wrap:wrap;gap:6px;padding:calc(8px + var(--sat)) 8px 8px}.logo{order:0;margin-right:2px}.bar select{order:1;flex:1 1 120px;max-width:none}#dl{order:2}.mode.seg{display:inline-flex;order:3}#tplbtn{order:4}.menuwrap{order:5}#undo{order:6}#redo{order:7}#theme{order:8;margin-left:auto}#sstat{display:none}.menu{position:fixed;left:8px;right:8px;top:auto;width:auto;max-width:none}}
+.brk{display:none}
+#dl .s{display:none}
+@media (max-width:1180px){.stat.cnt{display:none}}
+@media (max-width:900px){
+  .bar{flex-wrap:wrap;gap:6px 6px;padding:calc(6px + var(--sat)) 8px 8px}
+  .lgt small{display:none}.lgt b{font-size:23px}
+  .logo img{width:32px;height:32px}
+  #dl .l{display:none}#dl .s{display:inline}
+  .brk{display:block;flex-basis:100%;height:0;order:5}
+  #menu{order:0}.logo{order:1}.bar>.sp{order:2}#save{order:3}#dl{order:4}
+  .mode.seg{display:inline-flex;order:6}.cvn{order:7;flex:1;border-left:0;margin:0;padding:0 2px}#undo{order:8}#redo{order:9}#theme{display:none}
+}
+/* Menu drawer */
+.scrim{position:fixed;inset:0;background:rgb(4 10 12/.55);z-index:39;opacity:0;transition:opacity .2s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(350px,88vw);z-index:40;background:var(--panel);color:var(--ink);border-right:4px solid var(--amber);transform:translateX(-104%);transition:transform .24s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:12px 0 40px rgb(0 0 0/.35);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dhd{display:flex;align-items:center;gap:12px;padding:calc(16px + var(--sat)) 14px 16px;background:#0f1f22;color:#fff}
+.dhd img{width:44px;height:44px}
+.dhd b{display:block;font:400 26px/1 var(--lg);letter-spacing:.05em;text-transform:uppercase;font-weight:400}
+.dhd small{display:block;font-size:12px;color:#a7bbbd;margin-top:4px}
+.dhd .x{margin-left:auto;background:#172b30;border-color:#2e4a50;color:#fff}
+.dbody{flex:1;overflow:auto;padding:6px 12px 16px}
+.dbody h4{margin:18px 2px 8px}
+.dbody h4 .ttag{font-size:14px}
+.dcv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--edge);border-left:4px solid var(--edge);padding:9px 10px;margin:0 0 6px;cursor:pointer;color:inherit;font:inherit}
+.dcv:hover{background:var(--hover)}
+.dcv.on{border-left-color:var(--amber)}
+.dcv .dot{width:9px;height:9px;border-radius:50%;background:var(--edge);flex:none}
+.dcv.on .dot{background:var(--green)}
+.dcv .t{display:flex;flex-direction:column;min-width:0;flex:1}
+.dcv .t b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcv .t small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.di{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:10px 8px;cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+.di:hover{background:var(--hover)}
+.di svg{width:20px;height:20px;flex:none;color:var(--amber)}
+.di span{display:flex;flex-direction:column;flex:1}
+.di span small{font-size:12px;color:var(--mute)}
+.di .tg{width:38px;height:22px;border-radius:11px;background:var(--edge);position:relative;flex:none}
+.di .tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+:root[data-theme=dark] .di .tg{background:var(--amber)}
+:root[data-theme=dark] .di .tg::after{left:19px}
+.dsave{display:flex;gap:6px;padding:4px 8px 6px 40px}
+.dsave input{flex:1;min-width:0;height:34px;border:1px solid var(--edge);border-radius:6px;background:var(--field);padding:0 9px}
+.dft{padding:12px 14px calc(12px + var(--sab));border-top:1px solid var(--edge);font-size:12px;color:var(--mute)}
+.dft b{color:var(--ink)}
+.dnew{margin:4px 0 2px}
+/* Opening screen */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#172b30;background-image:linear-gradient(#2d4c53,#172b30);color:#fff;transition:opacity .4s ease,visibility .4s}
+#splash::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 63px,rgb(255 255 255/.035) 63px 65px)}
+#splash.out{opacity:0;visibility:hidden}
+.spc{position:relative;text-align:center;padding:0 24px}
+.spc img{width:116px;height:116px;display:block;margin:0 auto 26px;animation:spIn .7s cubic-bezier(.2,1.3,.4,1) both;filter:drop-shadow(0 14px 26px rgb(0 0 0/.4))}
+.spc .ttag{font-size:16px;animation:spUp .5s .25s both}
+.spc .tbox{font-size:44px;margin-top:3px;animation:spUp .5s .35s both}
+.spc p{margin:30px 0 0;font-size:15.5px;color:#dfe8e8;animation:spFade .5s .55s both}
+.spc p b{color:var(--amber)}
+.spbar{width:150px;height:3px;background:rgb(255 255 255/.12);margin:22px auto 0;overflow:hidden;animation:spFade .3s .6s both}
+.spbar i{display:block;height:100%;width:100%;background:var(--amber);transform-origin:left;animation:spBar 1.1s .6s cubic-bezier(.4,0,.2,1) both}
+.spb{position:absolute;left:0;right:0;bottom:calc(26px + var(--sab));text-align:center;font-size:12.5px;color:#a7bbbd;animation:spFade .5s .7s both}
+.spb b{color:#fff;font-weight:600}
+@keyframes spIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+@keyframes spUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes spFade{from{opacity:0}}
+@keyframes spBar{from{transform:scaleX(0)}}
 </style>
-<header class="bar">
-  <a class="logo" href="#" data-act="galopen" title="Templates" aria-label="Element CV, open templates"><img src="icons/icon-192.png" alt="" width="36" height="36"><span class="lgt">Element CV</span></a>
-  <select id="cvsel" aria-label="Your CVs"></select>
-  <button class="btn" id="tplbtn" data-act="galopen">Templates</button>
-  <div class="menuwrap">
-    <button class="btn" id="mybtn" aria-haspopup="true" aria-expanded="false">My templates</button>
-    <div class="menu" id="mymenu" hidden></div>
+<div id="splash" aria-hidden="true">
+  <div class="spc">
+    <img src="icons/icon-512.png" alt="" width="116" height="116">
+    <span class="ttag">CV maker and ATS checker</span><br><span class="tbox">Element CV</span>
+    <p>Build your CV. <b>Check your ATS score.</b></p>
+    <div class="spbar"><i></i></div>
   </div>
+  <div class="spb">Developed by <b>Muhammad Zaid Suhail</b></div>
+</div>
+<header class="bar">
+  <button class="btn ico" id="menu" data-act="draweropen" title="Menu" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="logo" href="#" data-act="draweropen" aria-label="Element CV menu"><img src="icons/icon-192.png" alt="" width="36" height="36"><span class="lgt"><b>Element CV</b><small>CV maker and ATS checker</small></span></a>
+  <button class="cvn" id="cvn" data-act="draweropen" title="Switch CV"><b id="cvname">No CV yet</b><small id="sstat"></small></button>
+  <div class="sp"></div>
+  <span class="stat cnt" id="pcount"></span>
+  <button class="btn ico" id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button class="btn ico" id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+  <button class="btn ico" id="theme" title="Light or dark" aria-label="Switch light or dark mode"></button>
+  <button class="btn save" id="save" title="Save (Ctrl+S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>Saved</span></button>
+  <button class="b3" id="dl"><span><span class="l">Download PDF</span><span class="s">PDF</span></span></button>
+  <div class="brk"></div>
   <div class="mode seg" role="tablist" aria-label="View">
     <button class="on" data-mode="edit">Edit</button><button data-mode="preview">Preview</button>
   </div>
-  <button class="btn ico" id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
-  <button class="btn ico" id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
-  <div class="sp"></div>
-  <span class="stat cnt" id="pcount"></span>
-  <span class="stat" id="sstat"></span>
-  <button class="btn ico" id="theme" title="Light or dark" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  <button class="b3" id="dl"><span>Download PDF</span></button>
 </header>
+<div class="scrim" id="scrim" data-act="drawerclose" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <div class="dhd"><img src="icons/icon-192.png" alt=""><div><b>Element CV</b><small>Build your CV. Check your ATS score.</small></div><button class="x" data-act="drawerclose" aria-label="Close menu">×</button></div>
+  <div class="dbody">
+    <h4><span class="ttag">My CVs</span></h4>
+    <div id="dcvs"></div>
+    <div class="vt dnew"><button class="b3 sm" data-act="galopen"><span>+ New CV</span></button><button class="btn sm" data-act="managecvs">Rename or delete</button></div>
+    <h4><span class="ttag">Tools</span></h4>
+    <button class="di" data-act="atsopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span>ATS checker<small>Score any CV against a job advert</small></span></button>
+    <button class="di" data-act="galopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Templates<small>UK, US and European, 1 or 2 pages</small></span></button>
+    <button class="di" data-act="galopen" data-g="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>My templates<small>Designs you saved</small></span></button>
+    <div class="dsave"><input id="tplname" placeholder="Save this design as…" aria-label="Template name"><button class="btn sm" data-act="savetpl" data-from="menu">Save</button></div>
+    <h4><span class="ttag">Your data</span></h4>
+    <button class="di" data-act="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Download backup<small>Keep a copy or move to another device</small></span></button>
+    <button class="di" data-act="restorefile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9m0 0-4 4m4-4 4 4M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/></svg><span>Load backup<small>Add CVs from a backup file</small></span></button>
+    <h4><span class="ttag">Settings</span></h4>
+    <button class="di" data-act="themetoggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Dark mode</span><i class="tg"></i></button>
+    <a class="di" href="privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Privacy policy<small>Nothing you type leaves your device</small></span></a>
+  </div>
+  <div class="dft">Element CV © 2026. Developed by <b>Muhammad Zaid Suhail</b>.</div>
+</nav>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(360px,480px) minmax(0,1fr);min-height:0}
@@ -289,6 +381,66 @@ textarea.json{width:100%;min-height:110px;border:1px solid var(--edge);border-ra
 </div>
 
 <style>
+/* ATS checker */
+.ats .atsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media (max-width:860px){.ats .atsgrid{grid-template-columns:minmax(0,1fr)}}
+.atsin,.atsout{background:var(--card);border:1px solid var(--edge);border-left:4px solid var(--amber);padding:14px;display:grid;gap:12px}
+.atsout{border-left-color:var(--edge);min-height:200px}
+.atsin h4,.atsout h4{margin:4px 0 0;font:400 20px/1 var(--lg);letter-spacing:.04em;text-transform:uppercase}
+.atsin .seg{flex-wrap:wrap}
+.atsin .f input,.atsin .f textarea,.atsin .f select{width:100%;border:1px solid var(--edge);border-radius:6px;background:var(--field);padding:8px 10px;font-size:15px}
+.atsin textarea{resize:vertical}
+.atsfile{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.score{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:120px;height:120px;flex:none}
+.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .bg{stroke:var(--edge)}
+.ring .fg{stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font:400 44px/1 var(--lg)}
+.score .lab b{display:block;font:400 26px/1.05 var(--lg);text-transform:uppercase;letter-spacing:.03em}
+.score .lab span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:13.5px}
+.bar1 i{grid-column:1/-1;height:7px;border-radius:4px;background:var(--edge);overflow:hidden}
+.bar1 i b{display:block;height:100%;border-radius:4px}
+.bar1 em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:12.5px;padding:4px 9px;border-radius:14px;border:1px solid var(--edge)}
+.kw.ok span{background:rgb(47 179 109/.14);border-color:rgb(47 179 109/.45)}
+.kw.miss span{background:rgb(241 171 7/.13);border-color:rgb(241 171 7/.5)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.checks li::before{content:"✓";font-weight:800;color:var(--green)}
+.checks li.bad::before{content:"✕";color:#e5484d}
+.checks li.warn::before{content:"!";color:var(--amber)}
+.atsnote{font-size:12.5px;color:var(--mute);margin:0}
+.atsempty{color:var(--mute);font-size:14px;display:grid;gap:10px}
+.atsempty b{color:var(--ink)}
+</style>
+<div class="ov" id="ats" hidden role="dialog" aria-modal="true" aria-labelledby="atst">
+  <div class="gal ats">
+    <div class="galhd">
+      <div><span class="ttag">ATS checker</span><br><span class="tbox" id="atst">Check a CV</span>
+        <p>Paste the job, pick any CV, and see how an applicant tracking system is likely to score it. It works for CVs made anywhere.</p></div>
+      <button class="x" data-act="atsclose" aria-label="Close">×</button>
+    </div>
+    <div class="atsgrid">
+      <section class="atsin">
+        <h4>1. The CV</h4>
+        <div class="seg" id="atssrc"><button data-src="app" class="on">A CV in this app</button><button data-src="file">Upload a file</button><button data-src="paste">Paste text</button></div>
+        <div id="atssrcbody"></div>
+        <h4>2. The job</h4>
+        <label class="f"><span>Job title</span><input id="atstitle" placeholder="For example: Secondary School Teacher"></label>
+        <label class="f"><span>Job description</span><textarea id="atsjd" rows="9" placeholder="Paste the whole job advert here, including the requirements"></textarea></label>
+        <button class="b3" data-act="atsrun" id="atsrun"><span>Check this CV</span></button>
+      </section>
+      <section class="atsout" id="atsout"></section>
+    </div>
+    <p class="cred" style="padding:22px 0 0;border:0">Element CV © 2026 Muhammad Zaid Suhail.</p>
+  </div>
+</div>
+<style>
 /* The CV paper. Everything is real text; the PDF is drawn from this exact layout. */
 #scbox{margin:0 auto;position:relative}
 #scaler{transform-origin:top left;position:absolute;left:0;top:0}
@@ -350,6 +502,7 @@ textarea.json{width:100%;min-height:110px;border:1px solid var(--edge);border-ra
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="photofile" accept="image/*" hidden>
 <input type="file" id="backupfile" accept="application/json,.json" hidden>
+<input type="file" id="atsfileinput" accept=".pdf,.docx,.doc,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
 
 <script src="vendor/jspdf.umd.min.js" defer onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';document.head.appendChild(s)"></script>
 <script>
@@ -717,7 +870,7 @@ function saveError(e) {
 }
 async function download() {
   if (!V) { openGallery(); return; }
-  const btn = $('#dl'); btn.disabled = true; const sp = btn.firstElementChild, old = sp.textContent; sp.textContent = 'Making PDF…';
+  const btn = $('#dl'); btn.disabled = true; const sp = btn.firstElementChild, old = sp.innerHTML; sp.textContent = 'Making…';
   try {
     const bad = oddChars(V.cv);
     const doc = await makePdf();
@@ -726,16 +879,33 @@ async function download() {
     else if (bad.length) toast(`Saved. These characters are not in the CV fonts and may not show: ${bad.slice(0, 8).join(' ')}`, 8000);
     else toast('Saved ' + fileName() + '.pdf');
   } catch (e) { saveError(e); }
-  finally { btn.disabled = false; sp.textContent = old; }
+  finally { btn.disabled = false; sp.innerHTML = old; }
 }
 
 /* ---------- store, history ---------- */
-function persist() {
-  if (!canStore) return;
-  try { localStorage.setItem(KEY, JSON.stringify(S)); setStatus('Saved on this device'); }
-  catch (e) { canStore = false; setStatus('Not saved'); toast('This browser is not keeping your work. Download a backup in My CVs before you close the page.', 8000); }
+let dirty = false, savedAt = null;
+function persist(manual) {
+  clearTimeout(timers.persist);
+  if (!canStore) { saveUI(); if (manual) toast('This browser is not keeping your work. Use Menu, then Download backup, before you close the page.', 8000); return false; }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); dirty = false; savedAt = new Date(); saveUI(); return true; }
+  catch (e) { canStore = false; saveUI(); toast('This browser is not keeping your work. Use Menu, then Download backup, before you close the page.', 8000); return false; }
 }
-function setStatus(t) { $('#sstat').textContent = t; }
+const hhmm = d => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+function saveUI() {
+  const b = $('#save'), st = $('#sstat');
+  b.classList.toggle('dirty', dirty); b.classList.toggle('ok', !dirty && !!savedAt);
+  b.lastElementChild.textContent = dirty ? 'Save' : 'Saved';
+  st.classList.toggle('dirty', dirty);
+  st.textContent = !V ? '' : !canStore ? 'Not saved in this browser' : dirty ? 'Unsaved changes' : savedAt ? `Saved at ${hhmm(savedAt)}` : 'Saved on this device';
+}
+function setStatus() { saveUI(); }
+function manualSave() {
+  if (!V) { toast('Pick a template first, then your CV is saved as you go.'); return; }
+  if (persist(true)) { const b = $('#save'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); toast(`Saved "${V.name}" on this device.`); }
+}
+$('#save').onclick = manualSave;
+window.addEventListener('pagehide', () => { if (dirty) persist(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) persist(); });
 const hist = { past: [], future: [], last: '' };
 function snapshot() { const s = JSON.stringify(S); if (s !== hist.last) { if (hist.last) hist.past.push(hist.last); if (hist.past.length > 80) hist.past.shift(); hist.future = []; hist.last = s; } btnHist(); }
 function btnHist() { $('#undo').disabled = !hist.past.length; $('#redo').disabled = !hist.future.length; }
@@ -744,8 +914,8 @@ $('#undo').onclick = () => { if (!hist.past.length) return; hist.future.push(JSO
 $('#redo').onclick = () => { if (!hist.future.length) return; hist.past.push(JSON.stringify(S)); restore(hist.future.pop()); btnHist(); };
 function changed(structural) {
   if (V) V.updated = new Date().toISOString();
-  setStatus('Saving…');
-  later('persist', persist, 500);
+  dirty = true; saveUI();
+  later('persist', () => persist(), 2500);
   later('layout', layout, structural ? 0 : 140);
   later('snap', snapshot, 700);
 }
@@ -792,6 +962,7 @@ function renderContent() {
   if (!V) { $('#p-content').innerHTML = `<p class="hint">You have no CVs yet.</p><button class="b3" data-act="galopen"><span>Pick a template</span></button>`; return; }
   const cv = V.cv;
   $('#p-content').innerHTML = (V.note ? `<div class="note">${esc(V.note)}</div>` : '')
+    + `<div class="vt" style="margin:0 0 12px"><button class="btn sm" data-act="atsopen">Check ATS score</button><button class="btn sm" data-act="galopen">Change template</button></div>`
     + `<p class="hint">Replace the sample text with your own. Boxes with a star (*) can have <b>bold</b> and <i>italic</i>: select words and press B or I above.</p>`
     + edHeader(cv.header) + cv.sections.map((s, i) => edSection(s, i, cv.sections.length)).join('')
     + `<div class="addsec"><select id="newsec" aria-label="Section type"><option value="entries">Entries (jobs, projects, education)</option><option value="list">List (awards, certificates)</option><option value="skills">Groups (skills, languages)</option><option value="text">Text (profile, summary)</option></select><button class="add" data-act="addsec">Add section</button></div>`;
@@ -877,11 +1048,27 @@ function renderMine() {
   <textarea class="json" id="jsonbox" placeholder="Paste a backup here, then press Load pasted text" aria-label="Backup text"></textarea></details>
   <p class="priv">Private by design: nothing you type is sent anywhere. The PDF is made on your device.</p>`;
 }
+function tplLabel(v) { const t = TPLS.find(x => x.id === v.tpl); return t ? `${t.name}, ${t.pages} page${t.pages > 1 ? 's' : ''}` : 'My template'; }
 function renderSel() {
-  const sel = $('#cvsel');
-  sel.innerHTML = S.cvs.length ? S.cvs.map(v => `<option value="${esc(v.id)}"${V && v.id === V.id ? ' selected' : ''}>${esc(v.name)}</option>`).join('') : '<option>No CV yet</option>';
-  sel.disabled = !S.cvs.length;
+  $('#cvname').textContent = V ? V.name : 'No CV yet';
+  saveUI(); renderDrawer();
 }
+function renderDrawer() {
+  const box = $('#dcvs'); if (!box) return;
+  box.innerHTML = S.cvs.length ? S.cvs.map(v => `<button class="dcv${V && v.id === V.id ? ' on' : ''}" data-act="pickcv" data-id="${esc(v.id)}"><span class="dot"></span><span class="t"><b>${esc(v.name)}</b><small>${esc(tplLabel(v))}${v.updated ? ' · edited ' + new Date(v.updated).toLocaleDateString([], { day: 'numeric', month: 'short' }) : ''}</small></span></button>`).join('') : '<p class="hint">No CVs yet. Tap New CV to start.</p>';
+}
+function openDrawer(focusSave) {
+  renderDrawer(); const d = $('#drawer'), sc = $('#scrim');
+  sc.hidden = false; requestAnimationFrame(() => { sc.classList.add('on'); d.classList.add('on'); });
+  $('#menu').setAttribute('aria-expanded', 'true');
+  setTimeout(() => (focusSave ? $('#tplname') : d.querySelector('.dcv.on, .dcv, .x'))?.focus(), 260);
+}
+function closeDrawer() {
+  const d = $('#drawer'), sc = $('#scrim'); if (!d.classList.contains('on')) return;
+  d.classList.remove('on'); sc.classList.remove('on'); $('#menu').setAttribute('aria-expanded', 'false');
+  setTimeout(() => { if (!d.classList.contains('on')) sc.hidden = true; }, 240);
+}
+const drawerOpen = () => $('#drawer').classList.contains('on');
 function renderAll() {
   renderSel(); renderContent(); renderMine();
   $('#welcome').hidden = !!V; $('#scbox').hidden = !V;
@@ -889,23 +1076,7 @@ function renderAll() {
   renderDesign();
 }
 
-/* ---------- My templates menu ---------- */
-function renderMenu() {
-  const m = $('#mymenu');
-  m.innerHTML = `<h4>My templates</h4>
-  ${V ? `<div class="row2"><input id="tplname" placeholder="Name, like Teal two page" aria-label="Template name"><button class="b3 sm" data-act="savetpl" data-from="menu"><span>Save</span></button></div><p class="empty">Saves the look, layout and text of this CV.</p>` : ''}
-  <hr>${S.mine.length ? S.mine.map(t => `<div class="mi"><b>${esc(t.name)}</b><button class="btn sm" data-act="usemine" data-id="${esc(t.id)}">New CV</button>${V ? `<button class="btn sm" data-act="looktpl" data-mine="1" data-id="${esc(t.id)}">Use look</button>` : ''}</div>`).join('') : '<p class="empty">Nothing saved yet.</p>'}
-  <hr><button class="mi" data-act="galopen" data-g="mine"><b>Manage my templates</b></button>`;
-}
-function toggleMenu(open) {
-  const m = $('#mymenu'), b = $('#mybtn'); open = open ?? m.hidden;
-  if (open) renderMenu();
-  m.hidden = !open; b.setAttribute('aria-expanded', String(open));
-  if (open) setTimeout(() => $('#tplname')?.focus(), 0);
-}
-$('#mybtn').onclick = e => { e.stopPropagation(); toggleMenu(); };
-document.addEventListener('click', e => { if (!$('#mymenu').hidden && !e.target.closest('.menuwrap')) toggleMenu(false); });
-
+/* ---------- My templates ---------- */
 function saveTemplate(name) {
   if (!V) return;
   name = (name || '').trim() || `${V.name} look`;
@@ -918,7 +1089,7 @@ function saveTemplate(name) {
 /* ---------- gallery ---------- */
 function openGallery(tab) {
   if (tab) gTab = tab;
-  toggleMenu(false);
+  closeDrawer();
   $('#gal').hidden = false; document.body.style.overflow = 'hidden';
   $('#galsub').textContent = S.cvs.length ? 'Start a new CV from a template, or give the CV you have open a new look and keep your text.' : 'Every template comes with sample text and tips. Swap in your own details, then download a PDF.';
   renderGallery();
@@ -930,7 +1101,8 @@ const REGION = { UK: 'UK', US: 'US', EU: 'Europe' };
 function renderGallery() {
   $$('#gtabs button').forEach(b => b.classList.toggle('on', b.dataset.g === gTab));
   $('#chips').innerHTML = gTab === 'built' ? CHIPS.map(([k, n]) => `<button data-chip="${k}"${gChip === k ? ' class="on"' : ''}>${n}</button>`).join('') : '';
-  $('#gsave').innerHTML = gTab === 'mine' && V ? `<div class="save"><b>Save the CV you have open as a template</b><input id="tplname2" placeholder="Name, like Teal two page" aria-label="Template name"><button class="b3 sm" data-act="savetpl" data-from="gal"><span>Save</span></button></div>` : '';
+  const keepName = $('#newname') ? $('#newname').value : '';
+  $('#gsave').innerHTML = gTab === 'built' ? `<div class="save"><b>Name your new CV</b><input id="newname" placeholder="For example: Teaching CV, Security CV, AI Engineer CV" aria-label="Name for the new CV" value="${esc(keepName)}"></div>` : gTab === 'mine' && V ? `<div class="save"><b>Save the CV you have open as a template</b><input id="tplname2" placeholder="Name, like Teal two page" aria-label="Template name"><button class="b3 sm" data-act="savetpl" data-from="gal"><span>Save</span></button></div>` : '';
   let list;
   if (gTab === 'built') list = TPLS.filter(t => gChip === 'all' || t.region === gChip || (gChip === 'p1' && t.pages === 1) || (gChip === 'p2' && t.pages === 2)).map(t => ({ t, mine: false }));
   else list = S.mine.map(t => ({ t, mine: true }));
@@ -958,6 +1130,7 @@ function drawThumbs(list) {
 function newFrom(t, mine) {
   const v = { id: uid('c'), name: mine ? t.name : `${t.name}, ${t.pages} page${t.pages > 1 ? 's' : ''}`, file: '', region: t.region || '', note: t.note || '', tpl: t.id, updated: new Date().toISOString(),
     style: Object.assign(clone(DEFAULT_STYLE), clone(t.style)), cv: clone(t.cv) };
+  const given = ($('#newname') && $('#newname').value.trim()) || ''; if (given) v.name = given; if ($('#newname')) $('#newname').value = '';
   let n = 2; const base = v.name; while (S.cvs.some(c => c.name === v.name)) v.name = `${base} (${n++})`;
   S.cvs.unshift(v); S.current = v.id; V = v;
   openKeys.clear(); openKeys.add('hdr');
@@ -1066,15 +1239,25 @@ document.addEventListener('click', e => {
   if (e.target.id === 'gal') { closeGallery(); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, p = b.dataset.p, i = +b.dataset.i;
-  if (a === 'galopen') { e.preventDefault(); openGallery(b.dataset.g || 'built'); return; }
+  if (a === 'draweropen') { e.preventDefault(); drawerOpen() ? closeDrawer() : openDrawer(); return; }
+  if (a === 'drawerclose') { closeDrawer(); return; }
+  if (a === 'pickcv') { closeDrawer(); if (!V || b.dataset.id !== V.id) { if (dirty) persist(); pick(b.dataset.id); toast(`Opened "${(S.cvs.find(v => v.id === b.dataset.id) || {}).name}".`); } return; }
+  if (a === 'managecvs') { closeDrawer(); document.body.dataset.mode = 'edit'; $$('.mode button').forEach(x => x.classList.toggle('on', x.dataset.mode === 'edit')); $('.tabs [data-tab=mine]').click(); return; }
+  if (a === 'themetoggle') { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true); return; }
+  if (a === 'atsopen') { closeDrawer(); openAts(); return; }
+  if (a === 'atsclose') { closeAts(); return; }
+  if (a === 'atsrun') { runAts(); return; }
+  if (a === 'atsfile') { $('#atsfileinput').click(); return; }
+  if (a === 'atscopy') { copyText(ATS.missing.join(', '), 'Missing keywords copied.'); return; }
+  if (a === 'galopen') { e.preventDefault(); closeDrawer(); openGallery(b.dataset.g || 'built'); return; }
   if (a === 'galclose') { closeGallery(); return; }
   if (a === 'usetpl') { newFrom(TPLS.find(t => t.id === b.dataset.id), false); return; }
-  if (a === 'usemine') { const t = S.mine.find(t => t.id === b.dataset.id); if (t) { toggleMenu(false); newFrom(t, true); } return; }
-  if (a === 'looktpl') { const t = (b.dataset.mine ? S.mine : TPLS).find(t => t.id === b.dataset.id); if (t) { toggleMenu(false); lookFrom(t); } return; }
+  if (a === 'usemine') { const t = S.mine.find(t => t.id === b.dataset.id); if (t) { closeDrawer(); newFrom(t, true); } return; }
+  if (a === 'looktpl') { const t = (b.dataset.mine ? S.mine : TPLS).find(t => t.id === b.dataset.id); if (t) { closeDrawer(); lookFrom(t); } return; }
   if (a === 'delmine') { sure(b, 'Press again', () => { S.mine = S.mine.filter(t => t.id !== b.dataset.id); changed(true); renderGallery(); }); return; }
-  if (a === 'savetpl') { const nm = b.dataset.from === 'menu' ? $('#tplname')?.value : $('#tplname2')?.value; saveTemplate(nm); if (b.dataset.from === 'menu') toggleMenu(false); if (b.dataset.from === 'gal') renderGallery(); return; }
+  if (a === 'savetpl') { if (!V) { toast('Open a CV first.'); return; } const inp = b.dataset.from === 'menu' ? $('#tplname') : $('#tplname2'); saveTemplate(inp ? inp.value : ''); if (inp) inp.value = ''; if (b.dataset.from === 'gal') renderGallery(); return; }
   if (a === 'pick') { pick(b.dataset.id); return; }
-  if (a === 'openmenu') { e.stopPropagation(); window.scrollTo(0, 0); toggleMenu(true); return; }
+  if (a === 'openmenu') { e.stopPropagation(); openDrawer(true); return; }
   if (a === 'backup') { saveBlob('Element CV backup.json', new Blob([JSON.stringify(S)], { type: 'application/json' })).then(() => toast('Backup saved.'), saveError); return; }
   if (a === 'restorefile') { $('#backupfile').click(); return; }
   if (a === 'copyjson') { const txt = JSON.stringify(S); $('#jsonbox').value = txt; copyText(txt, 'Backup copied. Paste it somewhere safe.'); return; }
@@ -1097,7 +1280,8 @@ document.addEventListener('click', e => {
   else if (a === 'copytext') copyText(cvText(V.cv), 'CV copied as plain text.');
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (!$('#gal').hidden) closeGallery(); else toggleMenu(false); }
+  if (e.key === 'Escape') { if (!$('#ats').hidden) closeAts(); else if (!$('#gal').hidden) closeGallery(); else closeDrawer(); }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); manualSave(); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.vi')) { e.preventDefault(); e.target.click(); }
   if (e.key === 'Enter' && (e.target.id === 'tplname' || e.target.id === 'tplname2')) { e.preventDefault(); e.target.parentElement.querySelector('[data-act=savetpl]').click(); }
   if ((e.ctrlKey || e.metaKey) && !e.altKey && ['b', 'i'].includes(e.key.toLowerCase()) && e.target.dataset && e.target.dataset.md) {
@@ -1124,7 +1308,6 @@ function loadBackup(txt) {
   } catch (x) { toast('That is not a backup from this app.'); }
 }
 function pick(id) { V = S.cvs.find(v => v.id === id) || S.cvs[0]; S.current = V.id; openKeys.clear(); openKeys.add('hdr'); loadFamily(V.style.font).catch(e => toast(e.message)).then(renderAll); changed(true); }
-$('#cvsel').onchange = e => pick(e.target.value);
 $$('.tabs .seg button').forEach(b => b.onclick = () => {
   $$('.tabs .seg button').forEach(x => x.classList.toggle('on', x === b));
   $$('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + b.dataset.tab));
@@ -1161,10 +1344,255 @@ $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 
   setTheme(t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 }
 
+/* ---------- opening screen ---------- */
+const SPLASH_T0 = performance.now();
+function hideSplash() {
+  const sp = $('#splash'); if (!sp || sp.dataset.done) return; sp.dataset.done = '1';
+  const quick = /nosplash/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = quick ? 0 : Math.max(0, 1700 - (performance.now() - SPLASH_T0));
+  setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 450); }, wait);
+}
+$('#splash')?.addEventListener('click', hideSplash);
+
+/* ---------- ATS checker ----------
+   Applicant tracking systems such as Workday, Taleo, iCIMS, Greenhouse and Lever read the text of a CV,
+   then recruiters filter and rank by keywords, job title, skills and the basics. This copies those checks. */
+const ATS = { src: 'app', fileText: '', fileName: '', fileKind: '', missing: [] };
+const SKILLS = ('python|java|javascript|typescript|c++|c#|golang|rust|sql|nosql|matlab|scala|kotlin|swift|php|ruby|html|css|react|angular|vue|node.js|django|flask|fastapi|spring boot|.net|rest api|apis|graphql|microservices|docker|kubernetes|terraform|ansible|jenkins|ci cd|git|github|gitlab|linux|bash|aws|azure|gcp|google cloud|bigquery|snowflake|databricks|spark|hadoop|kafka|airflow|dbt|etl|data pipelines|data warehouse|data modelling|power bi|tableau|looker|excel|vba|pandas|numpy|scikit learn|tensorflow|pytorch|keras|hugging face|transformers|llm|llms|large language models|rag|retrieval augmented generation|langchain|llamaindex|prompt engineering|fine tuning|nlp|natural language processing|computer vision|deep learning|machine learning|reinforcement learning|generative ai|mlops|model deployment|model monitoring|feature engineering|statistics|a b testing|forecasting|time series|data science|data analysis|data analytics|data visualisation|opencv|vector database|faiss|qdrant|pinecone|elasticsearch|postgresql|mysql|mongodb|redis|oracle|sap|salesforce|servicenow|jira|confluence|agile|scrum|kanban|devops|observability|prometheus|grafana|cyber security|cybersecurity|penetration testing|siem|iso 27001|gdpr|network security|firewalls|active directory|microsoft 365|office 365|sharepoint|itil|help desk|technical support|troubleshooting|networking|tcp ip|cisco|ccna|comptia|unit testing|test automation|selenium|system design|object oriented|embedded systems|embedded c|rtos|microcontrollers|iot|firmware|fpga|verilog|vhdl|pcb design|altium|signal processing|control systems|simulink|plc|scada|autocad|solidworks|catia|revit|bim|electrical engineering|power systems|power electronics|high voltage|low voltage|substations|switchgear|protection relays|battery energy storage|bess|solar pv|renewable energy|inverters|motor control|electrical installation|wiring regulations|18th edition|bs 7671|inspection and testing|eicr|pat testing|fault finding|preventive maintenance|planned maintenance|commissioning|single line diagrams|load flow|etap|cable sizing|earthing|hvac|building services|health and safety|risk assessments|method statements|permit to work|cscs|ecs card|nebosh|iosh|smsts|sssts|ipaf|pasma|first aid|qts|pgce|lesson planning|curriculum|national curriculum|safeguarding|behaviour management|classroom management|differentiation|special educational needs|ehcp|assessment for learning|marking|ofsted|key stage 3|key stage 4|ks1|ks2|ks3|ks4|gcse|a level|eyfs|early years|phonics|literacy|numeracy|stem|pastoral care|form tutor|dbs|enhanced dbs|google classroom|edtech|tutoring|ect|teaching assistant|lecturing|esl|tefl|celta|sia|sia licence|door supervisor|security officer|cctv|access control|patrols|incident reporting|report writing|conflict management|emergency response|evacuation|fire safety|fire warden|loss prevention|crowd management|search procedures|key holding|alarm response|radio communication|body worn camera|physical security|close protection|patient care|nursing|nmc|care plans|medication administration|nhs|cqc|infection control|manual handling|dementia care|mental health|cpr|phlebotomy|accounting|bookkeeping|accounts payable|accounts receivable|payroll|reconciliation|financial reporting|budgeting|financial modelling|audit|tax|vat|ifrs|gaap|sage|xero|quickbooks|acca|cima|cfa|compliance|aml|kyc|credit risk|fraud detection|underwriting|sales|b2b|lead generation|account management|business development|crm|hubspot|customer service|customer experience|retail|merchandising|stock control|cash handling|seo|ppc|google ads|google analytics|ga4|social media|content marketing|email marketing|copywriting|brand management|market research|e commerce|shopify|project management|programme management|prince2|pmp|stakeholder management|risk management|change management|budget management|procurement|supply chain|logistics|inventory management|warehouse|forklift|lean|six sigma|quality assurance|quality control|iso 9001|operations management|scheduling|data entry|administration|diary management|minute taking|recruitment|onboarding|employee relations|training and development|microsoft office|powerpoint|outlook|google workspace|food hygiene|food safety|haccp|front of house|driving licence|full uk driving licence|hgv|plumbing|carpentry|welding|cnc|mechanical engineering|research|english|spanish|french|german|arabic|urdu|hindi|mandarin|polish|italian|portuguese').split('|');
+const SOFT = ('communication|written communication|verbal communication|teamwork|team player|collaboration|leadership|problem solving|critical thinking|attention to detail|time management|organisation|organisational skills|adaptability|flexibility|creativity|initiative|reliability|work ethic|interpersonal skills|customer focus|decision making|negotiation|presentation skills|emotional intelligence|empathy|patience|resilience|multitasking|prioritisation|self motivated|mentoring|coaching|conflict resolution|active listening|positive attitude|accountability|integrity|professionalism').split('|');
+const VERBS = new Set('led|managed|built|created|developed|designed|delivered|improved|increased|reduced|cut|grew|launched|implemented|trained|taught|mentored|coordinated|organised|organized|planned|achieved|analysed|analyzed|automated|resolved|supervised|maintained|installed|tested|deployed|wrote|presented|negotiated|secured|protected|monitored|patrolled|handled|supported|streamlined|optimised|optimized|introduced|established|ran|owned|drove|won|saved|prepared|inspected|commissioned|diagnosed|repaired|produced|completed|answered|set|made|helped|served|assessed|marked|guided|engineered|programmed|modelled|modeled|forecast|researched|published|raised|lowered|boosted|cleaned|joined|replaced'.split('|'));
+const STOP = new Set('a|an|the|and|or|of|to|in|on|for|with|at|by|from|as|is|are|be|been|being|was|were|this|that|these|those|it|its|into|over|under|about|than|then|so|such|via|per|any|all|each|other|some|more|most|very|can|may|might|will|would|should|must|shall|could|do|does|did|have|has|had|not|no|yes|if|but|our|we|us|you|your|they|their|them|he|she|his|her|who|whom|which|what|when|where|why|how|also|well|new|etc|e.g|i.e|including|include|includes|within|across|while|both|either|including|up|out|one|two|three|four|five|first|plus|across|i|me|my|role|roles|team|teams|work|working|works|skills|skill|ability|abilities|able|strong|excellent|good|great|proven|solid|knowledge|understanding|candidate|candidates|company|opportunity|opportunities|looking|seeking|join|required|requirements|requirement|essential|desirable|preferred|ideal|ideally|years|year|experience|experienced|level|based|key|responsibilities|responsible|duties|apply|application|applications|salary|benefits|hours|week|day|days|time|full|part|permanent|contract|hybrid|remote|office|location|ensure|support|provide|help|make|use|using|used|people|environment|business|best|world|culture|values|equal|employer|diversity|please|successful|need|needs|someone|person|individual|join|about|help|helping|deliver|delivering|ensuring|working|range|wide|day-to-day|related|relevant|similar|equivalent|minimum|least|other|across|join|grow|growing|growth|exciting|fast|paced|dynamic|passionate|motivated|highly|make|making|way|ways|area|areas|part|own|lot|like|get|take|across|full-time|uk|london|status|trust|department|subject|commitment|enthusiastic|check|track|tracking|raise|progress|sessions|session|parents|groups|across|team|join|joining|sites|site|deliver|delivery|lead|leading|run|running|manage|managing|plan|plans|change|time|right|rated'.split('|'));
+const MONTHS = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec';
+const BRIT = [[/organis/g, 'organiz'], [/analys/g, 'analyz'], [/colour/g, 'color'], [/centre/g, 'center'], [/licence/g, 'license'], [/programme/g, 'program'], [/behaviour/g, 'behavior'], [/modelling/g, 'modeling'], [/visualis/g, 'visualiz'], [/optimis/g, 'optimiz'], [/prioritis/g, 'prioritiz'], [/specialis/g, 'specializ']];
+function normWords(t) {
+  let s = ' ' + String(t || '').toLowerCase().replace(/[’']/g, '').replace(/ci\/cd/g, 'ci cd').replace(/a\/b/g, 'a b') + ' ';
+  s = s.replace(/[^a-z0-9+#.]+/g, ' ').replace(/\.(?=\s)/g, ' ').replace(/\s\.(?=[a-z])/g, ' .');
+  for (const [a, b] of BRIT) s = s.replace(a, b);
+  return s.split(' ').filter(Boolean).map(stem);
+}
+function stem(w) { if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y'; if (w.length > 3 && /[^s]s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1); return w; }
+const phraseKey = p => normWords(p).join(' ');
+function hasPhrase(hay, p) { const k = phraseKey(p); return k && hay.includes(' ' + k + ' '); }
+function countPhrase(hay, p) { const k = ' ' + phraseKey(p) + ' '; let n = 0, i = 0; while ((i = hay.indexOf(k, i)) >= 0) { n++; i += k.length - 1; } return n; }
+
+function normPairs(t) {
+  let s = ' ' + String(t || '').replace(/[’']/g, '').replace(/ci\/cd/gi, 'ci cd').replace(/a\/b/gi, 'a b') + ' ';
+  const raw = s.replace(/[^A-Za-z0-9+#.]+/g, ' ').replace(/\.(?=\s)/g, ' ').split(' ').filter(Boolean);
+  return raw.map(w => { let l = w.toLowerCase(); for (const [x, y] of BRIT) l = l.replace(x, y); return [w, stem(l)]; });
+}
+function jdKeywords(jd, title) {
+  const hay = ' ' + normWords(jd).join(' ') + ' ';
+  const found = new Map(), tset = new Set(normWords(title || '').filter(w => !STOP.has(w)));
+  const add = (k, label, w, dict) => { if (!k) return; const old = found.get(k); if (!old || old.w < w) found.set(k, { label, w, dict }); };
+  for (const sk of SKILLS) { const n = countPhrase(hay, sk); if (n) add(phraseKey(sk), sk, 2 + Math.min(n, 3), true); }
+  const pr = normPairs(jd), freq = new Map(), bi = new Map(), first = new Map();
+  const ok = w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w) && !MONTH_SET.has(w);
+  for (let i = 0; i < pr.length; i++) {
+    const w = pr[i][1]; if (!ok(w)) continue;
+    freq.set(w, (freq.get(w) || 0) + 1); if (!first.has(w)) first.set(w, pr[i][0].toLowerCase());
+    const n2 = pr[i + 1] && pr[i + 1][1];
+    if (n2 && ok(n2)) { const k = w + ' ' + n2; bi.set(k, (bi.get(k) || 0) + 1); if (!first.has(k)) first.set(k, (pr[i][0] + ' ' + pr[i + 1][0]).toLowerCase()); }
+  }
+  const inTitle = k => k.split(' ').every(w => tset.has(w));
+  for (const [k, n] of bi) if (n >= 2 && !inTitle(k)) add(k, first.get(k), 1 + n * 0.8, false);
+  for (const [k, n] of freq) if (n >= 3 && !inTitle(k)) add(k, first.get(k), n * 0.6, false);
+  for (const sk of SOFT) found.delete(phraseKey(sk));
+  let list = [...found.entries()].sort((a, b) => b[1].w - a[1].w);
+  const keys = list.map(([k]) => k);
+  list = list.filter(([k]) => k.includes(' ') || !keys.some(o => o !== k && o.includes(' ') && (' ' + o + ' ').includes(' ' + k + ' ')));
+  return list.slice(0, 24).map(([k, v]) => ({ key: k, label: v.label, w: v.w, dict: v.dict }));
+}
+const MONTH_SET = new Set('january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|monday|tuesday|wednesday|thursday|friday'.split('|'));
+function yearsNeeded(jd) { const m = [...String(jd).matchAll(/(\d{1,2})\s*\+?\s*(?:or more\s*)?(?:years|yrs)/gi)].map(x => +x[1]).filter(n => n > 0 && n <= 25); return m.length ? Math.max(...m) : 0; }
+function yearsShown(text) {
+  const now = new Date(), cur = now.getFullYear() * 12 + now.getMonth(), spans = [];
+  const D = `(?:(?:${MONTHS})[a-z]*\\.?\\s+\\d{4}|\\d{1,2}\\/\\d{4}|\\d{4})`;
+  const re = new RegExp(`(${D})\\s*(?:–|-|—|to|until)\\s*(${D}|present|current|now|today)`, 'gi');
+  const toM = (x, end) => { x = x.toLowerCase(); if (/present|current|now|today/.test(x)) return cur; let m = x.match(/(\d{1,2})\/(\d{4})/); if (m) return +m[2] * 12 + (+m[1] - 1); m = x.match(new RegExp(`(${MONTHS})[a-z]*\\.?\\s+(\\d{4})`)); if (m) return +m[2] * 12 + MONTHS.split('|').indexOf(m[1]) % 12 - (m[1] === 'sept' ? 4 : 0); m = x.match(/(\d{4})/); return m ? +m[1] * 12 + (end ? 11 : 0) : null; };
+  for (const line of String(text).split('\n')) {
+    if (/universit|college|school|degree|bsc|msc|\bba\b|\bma\b|phd|a level|gcse|pgce|diploma|course|exchange/i.test(line)) continue;
+    for (const m of line.matchAll(re)) { const a = toM(m[1]), b = toM(m[2], true); if (a && b && b >= a && b - a < 600) spans.push([a, b]); }
+  }
+  spans.sort((x, y) => x[0] - y[0]); let total = 0, cs = -1, ce = -1;
+  for (const [a, b] of spans) { if (a > ce) { if (ce >= 0) total += ce - cs + 1; cs = a; ce = b; } else ce = Math.max(ce, b); }
+  if (ce >= 0) total += ce - cs + 1;
+  return Math.round(total / 12 * 10) / 10;
+}
+function atsScore(cvText, title, jd, kind) {
+  const text = String(cvText || ''), lower = text.toLowerCase(), hay = ' ' + normWords(text).join(' ') + ' ';
+  const out = { parts: [], checks: [], matched: [], missing: [], softOk: [], softMiss: [] };
+  const chk = (cls, t) => out.checks.push([cls, t]);
+  const words = (text.match(/[A-Za-zÀ-ž0-9][A-Za-zÀ-ž0-9'’+#.\-]*/g) || []).length;
+  // Can the text be read at all
+  let readable = 15; const odd = (text.match(/[-�]/g) || []).length, cid = /\(cid:\d+\)/.test(text);
+  const glued = (text.match(/\S{32,}/g) || []).filter(w => !/https?:|www\.|@/.test(w)).length;
+  if (words < 80) { readable = 0; chk('bad', 'Very little text could be read. If this is a scanned image or a picture of a CV, most ATS systems will see a blank page. Use a text based PDF or a Word file.'); }
+  else {
+    if (cid || odd > 3) { readable -= 6; chk('bad', 'Some letters come out as odd symbols. That usually means icons or special fonts that ATS systems cannot read.'); }
+    if (glued > 2) { readable -= 4; chk('warn', `${glued} places where words seem stuck together. Some ATS systems read these as one long word.`); }
+    if (kind === 'app') chk('ok', 'Made with Element CV: one column, real text, real spaces. ATS systems can read every word.');
+    else if (readable === 15) chk('ok', 'The text reads cleanly, in order, with spaces between words.');
+  }
+  // Sections a parser looks for
+  const sec = { exp: /\b(experience|employment|work history|career history|professional experience|work experience)\b/i, edu: /\b(education|qualifications|education and training|academic)\b/i, skl: /\b(skills|key skills|competencies|technical skills|digital skills)\b/i };
+  let sections = 0; const miss = [];
+  for (const [k, re] of Object.entries(sec)) { if (re.test(text)) sections += 3; else miss.push({ exp: 'Experience', edu: 'Education', skl: 'Skills' }[k]); }
+  if (miss.length) chk('bad', `Missing a standard heading: ${miss.join(', ')}. ATS systems look for these exact words to sort your CV.`); else chk('ok', 'Has the standard headings ATS systems look for: Experience, Education and Skills.');
+  const dated = new RegExp(`((${MONTHS})[a-z]*\\.?\\s+\\d{4}|\\d{1,2}\\/\\d{4})`, 'i').test(text);
+  if (dated) { sections += 3; chk('ok', 'Dates use month and year, which ATS systems read reliably.'); } else chk('warn', 'Use month and year for dates, like Mar 2022 – Present. Year only dates can confuse the experience count.');
+  const fmt = Math.min(15, Math.round(sections * 15 / 12 * (readable / 15)));
+  // Contact details
+  let contact = 0;
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(text)) contact += 3; else chk('bad', 'No email address found.');
+  if (/(\+?\d[\d\s().-]{8,}\d)/.test(text)) contact += 3; else chk('bad', 'No phone number found.');
+  if (/linkedin\.com\/in\//i.test(text)) contact += 2; else chk('warn', 'Add your LinkedIn link. Many recruiters check it straight away.');
+  if (/\b[A-Z][a-zA-Z]+,\s*(?:[A-Z]{2}\b|[A-Z][a-zA-Z]+)/.test(text.slice(0, 600)) || /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(text)) contact += 2; else chk('warn', 'Add your town or city near the top. Some ATS filters use location.');
+  if (contact === 10) chk('ok', 'Email, phone, location and LinkedIn are all there.');
+  // Job title
+  let titleP = 0;
+  const tw = normWords(title).filter(w => !STOP.has(w) && !/^(senior|junior|lead|principal|head|graduate|trainee|assistant|associate|i|ii|iii|iv|mid|entry)$/.test(w));
+  if (!String(title).trim()) chk('warn', 'Add the job title for a fuller score.');
+  else if (hasPhrase(hay, title)) { titleP = 10; chk('ok', `Your CV uses the exact job title "${title.trim()}". Recruiters often search by title.`); }
+  else if (tw.length) {
+    const got = tw.filter(w => hay.includes(' ' + w + ' ')).length; titleP = Math.round(7 * got / tw.length);
+    chk(got === tw.length ? 'warn' : 'bad', `The exact title "${title.trim()}" is not in your CV. Put it in your headline or summary if it fits you.`);
+  }
+  // Keywords
+  const kws = jdKeywords(jd, title); let tot = 0, got = 0;
+  for (const k of kws) { tot += k.w; if (hay.includes(' ' + k.key + ' ')) { got += k.w; out.matched.push(k.label); } else out.missing.push(k.label); }
+  const hard = kws.length ? Math.round(40 * got / tot) : 0;
+  if (!kws.length) chk('warn', 'Paste the full job description to score keywords.');
+  else if (out.missing.length) chk(hard >= 30 ? 'warn' : 'bad', `${out.missing.length} of ${kws.length} keywords from the job are missing. Add the ones that are true for you, in your skills and in your bullets.`);
+  else chk('ok', 'Your CV covers every main keyword in the job description.');
+  // Soft skills
+  const softJD = SOFT.filter(sk => hasPhrase(' ' + normWords(jd).join(' ') + ' ', sk));
+  softJD.forEach(sk => (hasPhrase(hay, sk) ? out.softOk : out.softMiss).push(sk));
+  const soft = softJD.length ? Math.round(10 * out.softOk.length / softJD.length) : (jd.trim() ? 10 : 0);
+  // Impact and length
+  const lines = text.split('\n').map(l => l.trim().replace(/^[•\-–›*▪●◦]\s*/, '')).filter(l => l.length > 25);
+  const nums = lines.filter(l => /\d/.test(l) && /(%|£|\$|€|\b\d{2,}\b|\d+\s*(k|m)\b)/i.test(l)).length;
+  const verbs = lines.filter(l => VERBS.has((l.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, ''))).length;
+  const impact = Math.round(5 * Math.min(1, nums / 5) + 5 * Math.min(1, verbs / 6));
+  if (nums < 5) chk('warn', `Only ${nums} lines show a number. Add results like "cut costs by 12%" or "trained 6 staff".`); else chk('ok', `${nums} lines show real numbers, which recruiters look for.`);
+  if (verbs < 6) chk('warn', 'Start more bullets with an action word like led, built, taught, improved or managed.');
+  const length = words >= 350 && words <= 1100 ? 5 : words >= 250 && words <= 1500 ? 3 : 1;
+  chk(length === 5 ? 'ok' : 'warn', `${words} words. ${length === 5 ? 'A good length.' : words < 350 ? 'Quite short. Most strong CVs have 400 to 900 words.' : 'Quite long. Cut older or less relevant detail.'}`);
+  // Experience years and education, as extra checks
+  const need = yearsNeeded(jd), has = yearsShown(text);
+  if (need) chk(has >= need ? 'ok' : 'bad', `The job asks for ${need}+ years. Your CV shows about ${has} years of dated experience.`);
+  if (/\b(degree|bachelor|bsc|ba\b|beng|master|msc|phd|pgce|hnd|diploma)\b/i.test(jd)) {
+    const edu = /\b(degree|bachelor|b\.?sc|\bba\b|b\.?eng|master|m\.?sc|\bma\b|mba|phd|pgce|hnd|hnc|diploma|a levels?|gcse|certificate)\b/i.test(text);
+    chk(edu ? 'ok' : 'bad', edu ? 'The job mentions a qualification and your CV lists yours.' : 'The job mentions a qualification, but no qualification was found in your CV.');
+  }
+  out.parts = [['Keywords from the job', hard, 40], ['Job title', titleP, 10], ['Soft skills', soft, 10], ['Readable layout and headings', fmt, 15], ['Contact details', contact, 10], ['Impact: numbers and action words', impact, 10], ['Length', length, 5]];
+  out.total = out.parts.reduce((a, p) => a + p[1], 0);
+  out.words = words;
+  return out;
+}
+function atsVerdict(n) { return n >= 80 ? ['Strong match', '#2fb36d'] : n >= 65 ? ['Good, a few gaps', '#8cc63f'] : n >= 50 ? ['Needs work', '#F1AB07'] : ['Low match', '#e5484d']; }
+
+let pdfjsP = null;
+function loadPdfjs() {
+  if (!pdfjsP) {
+    const here = p => new URL(p, location.href).href, CDN = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+    pdfjsP = import(here('vendor/pdfjs/pdf.min.js')).then(m => (m.GlobalWorkerOptions.workerSrc = here('vendor/pdfjs/pdf.worker.min.js'), m))
+      .catch(() => import(CDN + 'pdf.min.mjs').then(m => (m.GlobalWorkerOptions.workerSrc = CDN + 'pdf.worker.min.mjs', m)))
+      .catch(() => { pdfjsP = null; throw new Error('The PDF reader did not load. Check your connection and try again.'); });
+  }
+  return pdfjsP;
+}
+async function pdfText(buf) {
+  const pdfjs = await loadPdfjs(); const doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise; const out = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const tc = await (await doc.getPage(i)).getTextContent(); let line = '', y = null, xEnd = null;
+    for (const it of tc.items) {
+      const ny = it.transform[5], nx = it.transform[4], fs = Math.hypot(it.transform[0], it.transform[1]) || 10;
+      if (y !== null && Math.abs(ny - y) > fs * 0.5) { out.push(line); line = ''; xEnd = null; }
+      if (xEnd !== null && nx - xEnd > fs * 0.18 && !/\s$/.test(line) && !/^\s/.test(it.str)) line += ' ';
+      line += it.str; y = ny; xEnd = nx + (it.width || 0);
+      if (it.hasEOL) { out.push(line); line = ''; xEnd = null; }
+    }
+    out.push(line);
+  }
+  return out.join('\n');
+}
+async function docxText(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65600); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('That does not look like a Word .docx file.');
+  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
+  for (let k = 0; k < n; k++) {
+    const meth = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl));
+    if (name === 'word/document.xml') {
+      const st = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), data = u8.subarray(st, st + csize);
+      const xml = meth === 0 ? new TextDecoder().decode(data) : new TextDecoder().decode(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      return xml.replace(/<w:tab\/>/g, ' ').replace(/<w:br[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, c) => String.fromCharCode(+c));
+    }
+    p += 46 + nl + xl + cl;
+  }
+  throw new Error('No text was found in that Word file.');
+}
+function openAts() {
+  ATS.src = V ? (ATS.src || 'app') : (ATS.src === 'app' ? 'file' : ATS.src);
+  if (!$('#atstitle').value && V && V.cv.header.title) $('#atstitle').placeholder = 'For example: ' + V.cv.header.title;
+  renderAtsSrc(); if (!$('#atsout').innerHTML) atsIntro();
+  $('#ats').hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('#ats .x').focus(), 0);
+}
+function closeAts() { $('#ats').hidden = true; document.body.style.overflow = ''; }
+function atsIntro() {
+  $('#atsout').innerHTML = `<h4>How it works</h4><div class="atsempty">
+  <p>Big employers use applicant tracking systems such as <b>Workday</b>, <b>Taleo</b>, <b>iCIMS</b>, <b>Greenhouse</b> and <b>Lever</b>. They read the text of your CV, then recruiters filter and rank people by keywords, job title, skills and the basics.</p>
+  <p>This checker does the same checks and gives you a score out of 100, with the keywords you are missing and what to fix.</p>
+  <p>Your CV and the job text stay on this device.</p></div>`;
+}
+function renderAtsSrc() {
+  $$('#atssrc button').forEach(b => b.classList.toggle('on', b.dataset.src === ATS.src));
+  const box = $('#atssrcbody');
+  if (ATS.src === 'app') box.innerHTML = S.cvs.length ? `<label class="f"><span>Which CV</span><select id="atscv">${S.cvs.map(v => `<option value="${esc(v.id)}"${V && v.id === V.id ? ' selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : '<p class="hint">No CVs in the app yet. Upload a file or paste text instead.</p>';
+  else if (ATS.src === 'file') box.innerHTML = `<div class="atsfile"><button class="btn" data-act="atsfile">Choose a PDF, Word or text file</button><span id="atsfname">${ATS.fileName ? esc(ATS.fileName) + ' is ready' : 'Nothing chosen yet'}</span></div><p class="hint" style="margin:0">Text based PDFs and Word .docx files work best. A scanned photo of a CV has no text for an ATS to read.</p>`;
+  else box.innerHTML = `<label class="f"><span>CV text</span><textarea id="atspaste" rows="7" placeholder="Paste the whole CV here"></textarea></label>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('#atssrc button'); if (b) { ATS.src = b.dataset.src; renderAtsSrc(); } });
+$('#atsfileinput').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const nm = $('#atsfname'); if (nm) nm.textContent = 'Reading ' + f.name + '…';
+  try {
+    const buf = await f.arrayBuffer(), ext = (f.name.split('.').pop() || '').toLowerCase();
+    let t;
+    if (ext === 'pdf' || f.type === 'application/pdf') { t = await pdfText(buf); ATS.fileKind = 'pdf'; }
+    else if (ext === 'docx') { t = await docxText(buf); ATS.fileKind = 'docx'; }
+    else if (ext === 'doc') throw new Error('Old Word .doc files cannot be read here. Save it as .docx or PDF and try again.');
+    else { t = new TextDecoder().decode(buf); ATS.fileKind = 'txt'; }
+    ATS.fileText = t; ATS.fileName = f.name; renderAtsSrc(); toast(`Read ${f.name}.`);
+  } catch (err) { ATS.fileText = ''; ATS.fileName = ''; renderAtsSrc(); toast(err.message || 'That file could not be read.', 7000); }
+};
+function runAts() {
+  const title = $('#atstitle').value, jd = $('#atsjd').value;
+  let text = '', kind = ATS.src, who = '';
+  if (ATS.src === 'app') { const v = S.cvs.find(x => x.id === ($('#atscv') || {}).value); if (!v) { toast('Pick a CV first.'); return; } text = cvText(v.cv); who = v.name; }
+  else if (ATS.src === 'file') { if (!ATS.fileText) { toast('Choose a CV file first.'); return; } text = ATS.fileText; who = ATS.fileName; kind = ATS.fileKind; }
+  else { text = ($('#atspaste') || {}).value || ''; who = 'Pasted CV'; if (text.trim().length < 50) { toast('Paste the CV text first.'); return; } }
+  if (jd.trim().length < 80) { toast('Paste the job description first. The more of it you paste, the better the check.'); $('#atsjd').focus(); return; }
+  const r = atsScore(text, title, jd, kind); ATS.missing = r.missing;
+  const [lab, col] = atsVerdict(r.total), C = 2 * Math.PI * 52;
+  $('#atsout').innerHTML = `<div class="score"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span class="n">${r.total}</span></div>
+    <div class="lab"><b style="color:${col}">${lab}</b><span>${esc(who)}${title.trim() ? ' for ' + esc(title.trim()) : ''}</span></div></div>
+    <div class="bars">${r.parts.map(([n, v, m]) => `<div class="bar1"><span>${n}</span><em>${v} / ${m}</em><i><b style="width:${Math.round(100 * v / m)}%;background:${v / m >= 0.8 ? '#2fb36d' : v / m >= 0.5 ? '#F1AB07' : '#e5484d'}"></b></i></div>`).join('')}</div>
+    ${r.missing.length ? `<h4>Missing keywords</h4><p class="atsnote">Add the ones that are true for you, in your skills and in your bullets.</p><div class="kw miss">${r.missing.map(k => `<span>${esc(k)}</span>`).join('')}</div><div><button class="btn sm" data-act="atscopy">Copy missing keywords</button></div>` : ''}
+    ${r.matched.length ? `<h4>Keywords you have</h4><div class="kw ok">${r.matched.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
+    ${r.softMiss.length ? `<h4>Soft skills the job asks for</h4><div class="kw miss">${r.softMiss.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
+    <h4>Checks</h4><ul class="checks">${r.checks.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul>
+    <p class="atsnote">This is a guide, not a promise. Each employer sets up its system differently, and a person still reads your CV. Never add skills you do not have.</p>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $('#atsout .fg'); if (fg) fg.style.strokeDashoffset = C * (1 - r.total / 100); }));
+  if (matchMedia('(max-width:860px)').matches) $('#atsout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 /* ---------- start ---------- */
 async function start() {
   try { const r = await fetch('data/templates.json'); if (!r.ok) throw 0; TPLS = (await r.json()).templates; }
-  catch (e) { $('#p-content').innerHTML = '<p class="hint">The templates could not be loaded. Reload the page to try again.</p>'; return; }
+  catch (e) { $('#p-content').innerHTML = '<p class="hint">The templates could not be loaded. Reload the page to try again.</p>'; hideSplash(); return; }
   try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; canStore = false; }
   if (!S || !Array.isArray(S.cvs)) S = { v: 1, cvs: [], current: null, mine: [] };
   S.mine = S.mine || [];
@@ -1172,22 +1600,26 @@ async function start() {
   V = S.cvs.find(v => v.id === S.current) || S.cvs[0] || null;
   if (V) { S.current = V.id; try { await loadFamily(V.style.font); } catch (e) { toast(e.message, 6000); } }
   hist.last = JSON.stringify(S); btnHist();
-  renderAll(); setStatus(S.cvs.length ? 'Saved on this device' : '');
+  renderAll(); saveUI();
   if (!V) openGallery('built');
-  window.__cvTest = { pdf: async () => b64((await makePdf()).output('arraybuffer')), pages: () => $$('#pages .page').length, state: () => S, layout, newFrom: id => newFrom(TPLS.find(t => t.id === id), false), fitTo, text: () => cvText(V.cv) };
+  hideSplash();
+  window.__cvTest = { pdf: async () => b64((await makePdf()).output('arraybuffer')), pages: () => $$('#pages .page').length, state: () => S, layout, newFrom: id => newFrom(TPLS.find(t => t.id === id), false), fitTo, text: () => cvText(V.cv), ats: (cv, title, jd) => atsScore(cv, title, jd, 'app'), save: manualSave };
   if (window.claude && claude.use) claude.use('downloads').then(d => { caps.downloads = d; }).catch(() => {});
   else if (!NATIVE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (NATIVE && window.Capacitor.Plugins.App) {
     const A = window.Capacitor.Plugins.App;
     A.addListener('backButton', () => {
+      if (!$('#ats').hidden) { closeAts(); return; }
+      if (drawerOpen()) { closeDrawer(); return; }
       if (!$('#gal').hidden) { if (S.cvs.length) closeGallery(); else A.exitApp(); return; }
-      if (!$('#mymenu').hidden) { toggleMenu(false); return; }
       if (document.body.dataset.mode === 'preview') { $('.mode [data-mode=edit]').click(); return; }
+      if (dirty) persist();
       A.exitApp();
     });
   }
   loadFamily('Inter').catch(() => {});
 }
+setTimeout(hideSplash, 4500);
 start();
 }
 </script>
