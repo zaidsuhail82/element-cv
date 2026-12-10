@@ -31,6 +31,7 @@ There is no account, no sign up and no ads. Your CVs are saved on your own devic
 - [How it works](#how-it-works)
 - [Every button and what it does](#every-button-and-what-it-does)
 - [The ATS checker](#the-ats-checker)
+- [Raise my score](#raise-my-score)
 - [Templates and fonts](#templates-and-fonts)
 - [Saving and your data](#saving-and-your-data)
 - [Install](#install)
@@ -49,6 +50,7 @@ There is no account, no sign up and no ads. Your CVs are saved on your own devic
 | **Fit to 1 or 2 pages** | One tap shrinks or grows the spacing so your CV fills the pages you want. |
 | **Save button** | Your work saves by itself, and the Save button lets you save any time and see that it worked. |
 | **ATS checker** | Score any CV out of 100 against a job advert, even a CV that was not made in this app. |
+| **Raise my score** | After the check, the app helps you close the gaps one tap at a time: keywords you really have, the job title, soft skills, contact details and stronger bullets. |
 | **ATS friendly PDF** | Real text in one column, with real spaces between words, so screening software can read every word. |
 | **Private** | No account, no tracking, no server. Works without the internet. |
 | **Light and dark mode** | Follows your choice and remembers it. |
@@ -65,7 +67,8 @@ There is no account, no sign up and no ads. Your CVs are saved on your own devic
 4. **Save.** Tap **Save** at the top. The dot on the button means you have changes that are not saved yet. After saving, the button shows **Saved** and the time.
 5. **Check the look.** Tap **Preview** to see every page. Go back to **Edit**, then **Design**, to change colours, headings, fonts and spacing.
 6. **Check your ATS score.** Open the menu and tap **ATS checker**. Pick your CV, type the job title, paste the job advert and tap **Check this CV**.
-7. **Download.** Tap **PDF**. On Android you can save or share the file straight away.
+7. **Raise your score.** Under the score, tap the missing keywords you really have and tap **Add to my CV**. Do the same for the job title, soft skills and contact details. The score updates as you go.
+8. **Download.** Tap **PDF**. On Android you can save or share the file straight away.
 
 ## Every button and what it does
 
@@ -169,6 +172,27 @@ It also compares the years of experience the job asks for with the years your CV
 - The keywords you are missing, with a button to copy them
 - The keywords you already have
 - A list of checks with a tick or a warning, and what to fix
+
+### Raise my score
+
+<p align="center"><img src="store/phone-7-raise-score.png" width="320" alt="Raise my score"></p>
+
+Under the score there is a coach that works like a friend who knows how ATS software reads a CV. It tells you where you are, how high this CV can honestly go for this job, and then helps you get there.
+
+| Fix | What you do | What the app does |
+|---|---|---|
+| Job title | Tap **Put it under my name** | Puts the exact job title under your name |
+| Keywords | Tap each missing keyword you really have, then **Add to my CV** | Adds each one to the skills line where it fits best, or to the line you choose |
+| Soft skills | Tap the ones that describe you, then **Add to my profile** | Adds a short "Known for..." line to your profile |
+| Contact details | Type your email, phone, town or LinkedIn and tap **Add** | Adds it to the top of your CV, with working links |
+| Numbers and action words | Edit the weak bullets it shows you | Saves your new wording into the CV |
+| Years of experience | Nothing to tap | Tells you honestly if the job asks for more years than your CV shows |
+
+The score updates after every fix and shows how many points you have gained. **Undo last change** takes back the last fix, and **See my CV** opens the finished pages.
+
+It never adds anything on its own. You choose every keyword and skill, because anything on your CV can come up in the interview. If 90 is not possible without adding things that are not true, it says so, and tells you that 80 or more is still a strong match.
+
+For a PDF, Word file or pasted CV, the coach lists where the points are, biggest first, so you know what to change in the original file.
 
 The score is a guide, not a promise. Each employer sets up its system in its own way, and a person still reads your CV. Only add keywords that are true for you.
 

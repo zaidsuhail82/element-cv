@@ -415,6 +415,32 @@ textarea.json{width:100%;min-height:110px;border:1px solid var(--edge);border-ra
 .checks li.bad::before{content:"✕";color:#e5484d}
 .checks li.warn::before{content:"!";color:var(--amber)}
 .atsnote{font-size:12.5px;color:var(--mute);margin:0}
+.coach{border:1px solid rgb(241 171 7/.55);background:linear-gradient(180deg,rgb(241 171 7/.10),rgb(241 171 7/0) 160px);border-radius:10px;padding:14px;display:grid;gap:10px}
+.coach .chd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coach .chd h4{margin:0}
+.coach .cgoal{font:400 15px/1 var(--lg);letter-spacing:.05em;text-transform:uppercase;background:var(--amber);color:#111;padding:5px 8px 4px;border-radius:3px;box-shadow:-3px 3px 0 #4a4a48}
+.coach .cmsg{margin:0;font-size:14px;line-height:1.5}
+.coach .fix{border-top:1px solid var(--edge);padding-top:12px;display:grid;gap:8px}
+.coach .fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.coach .fh b{font:400 18px/1.1 var(--lg);text-transform:uppercase;letter-spacing:.03em}
+.coach .fh em{font-style:normal;font-weight:700;font-size:13px;color:var(--green);white-space:nowrap}
+.coach .fix p{margin:0;font-size:13.5px;line-height:1.5}
+.kw.pick button{font:inherit;font-size:13px;line-height:1.2;padding:7px 11px;border-radius:16px;border:1px solid rgb(241 171 7/.55);background:rgb(241 171 7/.10);color:var(--ink);cursor:pointer}
+.kw.pick button.on{background:#2fb36d;border-color:#2fb36d;color:#fff}
+.kw.pick button.on::before{content:"✓ ";font-weight:800}
+.coach .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.coach .frow select,.coach .frow input{flex:1 1 180px;min-width:0;max-width:none;height:38px;border:1px solid var(--edge);border-radius:6px;background:var(--field);color:var(--ink);padding:0 10px;font-size:16px}
+.coach .fb{display:grid;gap:4px}
+.coach .fb span{font-size:12px;color:var(--mute)}
+.coach .fb textarea{width:100%;border:1px solid var(--edge);border-radius:6px;background:var(--field);color:var(--ink);padding:8px 10px;font-size:16px;line-height:1.45;resize:vertical}
+.btn.go{background:var(--amber);border-color:var(--amber);color:#111}
+.btn.go:hover{filter:brightness(1.06)}
+.coach .cfoot{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--edge);padding-top:12px}
+.coach .plan{margin:0;padding-left:20px;display:grid;gap:8px;font-size:13.5px;line-height:1.45}
+.coach .plan em{font-style:normal;font-weight:700;color:var(--green);font-size:12.5px}
+.coach .plan span{display:block}
+.score .lab .delta{display:block;margin-top:4px;font-size:13px;font-weight:700;color:#2fb36d}
+.score .lab .delta.down{color:#e5484d}
 .atsempty{color:var(--mute);font-size:14px;display:grid;gap:10px}
 .atsempty b{color:var(--ink)}
 </style>
@@ -1249,6 +1275,7 @@ document.addEventListener('click', e => {
   if (a === 'atsrun') { runAts(); return; }
   if (a === 'atsfile') { $('#atsfileinput').click(); return; }
   if (a === 'atscopy') { copyText(ATS.missing.join(', '), 'Missing keywords copied.'); return; }
+  if (a.startsWith('fx')) { coachClick(a, b); return; }
   if (a === 'galopen') { e.preventDefault(); closeDrawer(); openGallery(b.dataset.g || 'built'); return; }
   if (a === 'galclose') { closeGallery(); return; }
   if (a === 'usetpl') { newFrom(TPLS.find(t => t.id === b.dataset.id), false); return; }
@@ -1370,6 +1397,7 @@ function normWords(t) {
   for (const [a, b] of BRIT) s = s.replace(a, b);
   return s.split(' ').filter(Boolean).map(stem);
 }
+const topLines = t => String(t).split('\n').slice(0, 8).filter(l => l.length < 200).join('\n');
 function stem(w) { if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y'; if (w.length > 3 && /[^s]s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1); return w; }
 const phraseKey = p => normWords(p).join(' ');
 function hasPhrase(hay, p) { const k = phraseKey(p); return k && hay.includes(' ' + k + ' '); }
@@ -1446,7 +1474,7 @@ function atsScore(cvText, title, jd, kind) {
   if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(text)) contact += 3; else chk('bad', 'No email address found.');
   if (/(\+?\d[\d\s().-]{8,}\d)/.test(text)) contact += 3; else chk('bad', 'No phone number found.');
   if (/linkedin\.com\/in\//i.test(text)) contact += 2; else chk('warn', 'Add your LinkedIn link. Many recruiters check it straight away.');
-  if (/\b[A-Z][a-zA-Z]+,\s*(?:[A-Z]{2}\b|[A-Z][a-zA-Z]+)/.test(text.slice(0, 600)) || /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(text)) contact += 2; else chk('warn', 'Add your town or city near the top. Some ATS filters use location.');
+  if (/\b[A-Z][a-zA-Z]+,\s*(?:[A-Z]{2}\b|[A-Z][a-zA-Z]+)/.test(topLines(text)) || /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(text)) contact += 2; else chk('warn', 'Add your town or city near the top. Some ATS filters use location.');
   if (contact === 10) chk('ok', 'Email, phone, location and LinkedIn are all there.');
   // Job title
   let titleP = 0;
@@ -1568,25 +1596,225 @@ $('#atsfileinput').onchange = async e => {
     ATS.fileText = t; ATS.fileName = f.name; renderAtsSrc(); toast(`Read ${f.name}.`);
   } catch (err) { ATS.fileText = ''; ATS.fileName = ''; renderAtsSrc(); toast(err.message || 'That file could not be read.', 7000); }
 };
-function runAts() {
+function runAts(opt = {}) {
   const title = $('#atstitle').value, jd = $('#atsjd').value;
-  let text = '', kind = ATS.src, who = '';
-  if (ATS.src === 'app') { const v = S.cvs.find(x => x.id === ($('#atscv') || {}).value); if (!v) { toast('Pick a CV first.'); return; } text = cvText(v.cv); who = v.name; }
+  let text = '', kind = ATS.src, who = '', v = null;
+  if (ATS.src === 'app') { v = S.cvs.find(x => x.id === (opt.keep ? ATS.cvId : ($('#atscv') || {}).value)); if (!v) { toast('Pick a CV first.'); return; } ATS.cvId = v.id; text = cvText(v.cv); who = v.name; }
   else if (ATS.src === 'file') { if (!ATS.fileText) { toast('Choose a CV file first.'); return; } text = ATS.fileText; who = ATS.fileName; kind = ATS.fileKind; }
   else { text = ($('#atspaste') || {}).value || ''; who = 'Pasted CV'; if (text.trim().length < 50) { toast('Paste the CV text first.'); return; } }
   if (jd.trim().length < 80) { toast('Paste the job description first. The more of it you paste, the better the check.'); $('#atsjd').focus(); return; }
   const r = atsScore(text, title, jd, kind); ATS.missing = r.missing;
-  const [lab, col] = atsVerdict(r.total), C = 2 * Math.PI * 52;
-  $('#atsout').innerHTML = `<div class="score"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span class="n">${r.total}</span></div>
-    <div class="lab"><b style="color:${col}">${lab}</b><span>${esc(who)}${title.trim() ? ' for ' + esc(title.trim()) : ''}</span></div></div>
-    <div class="bars">${r.parts.map(([n, v, m]) => `<div class="bar1"><span>${n}</span><em>${v} / ${m}</em><i><b style="width:${Math.round(100 * v / m)}%;background:${v / m >= 0.8 ? '#2fb36d' : v / m >= 0.5 ? '#F1AB07' : '#e5484d'}"></b></i></div>`).join('')}</div>
-    ${r.missing.length ? `<h4>Missing keywords</h4><p class="atsnote">Add the ones that are true for you, in your skills and in your bullets.</p><div class="kw miss">${r.missing.map(k => `<span>${esc(k)}</span>`).join('')}</div><div><button class="btn sm" data-act="atscopy">Copy missing keywords</button></div>` : ''}
+  const prev = opt.keep ? ATS.last : null;
+  if (!opt.keep) { COACH.picks.clear(); COACH.soft.clear(); ATS.first = r.total; }
+  ATS.last = r.total; ATS.r = r; ATS.title = title; ATS.jd = jd;
+  const keepSc = opt.keep ? [$('#ats'), ...$$('#ats *')].filter(e => e.scrollTop > 0).map(e => [e, e.scrollTop]) : [];
+  const [lab, col] = atsVerdict(r.total), C = 2 * Math.PI * 52, d = opt.keep ? r.total - ATS.first : 0;
+  const app = ATS.src === 'app' && v;
+  $('#atsout').innerHTML = `<div class="score"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${prev == null ? C : C * (1 - prev / 100)}"/></svg><span class="n">${r.total}</span></div>
+    <div class="lab"><b style="color:${col}">${lab}</b><span>${esc(who)}${title.trim() ? ' for ' + esc(title.trim()) : ''}</span>${d ? `<span class="delta${d < 0 ? ' down' : ''}">${d > 0 ? 'Up ' + d : 'Down ' + -d} point${Math.abs(d) === 1 ? '' : 's'} since your first check</span>` : ''}</div></div>
+    <div class="bars">${r.parts.map(([n, val, m]) => `<div class="bar1"><span>${n}</span><em>${val} / ${m}</em><i><b style="width:${Math.round(100 * val / m)}%;background:${val / m >= 0.8 ? '#2fb36d' : val / m >= 0.5 ? '#F1AB07' : '#e5484d'}"></b></i></div>`).join('')}</div>
+    ${app ? coachApp(v, r, title, jd) : coachPlan(r, title)}
+    ${!app && r.missing.length ? `<h4>Missing keywords</h4><p class="atsnote">Add the ones that are true for you, in your skills and in your bullets.</p><div class="kw miss">${r.missing.map(k => `<span>${esc(k)}</span>`).join('')}</div><div><button class="btn sm" data-act="atscopy">Copy missing keywords</button></div>` : ''}
     ${r.matched.length ? `<h4>Keywords you have</h4><div class="kw ok">${r.matched.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
-    ${r.softMiss.length ? `<h4>Soft skills the job asks for</h4><div class="kw miss">${r.softMiss.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
+    ${!app && r.softMiss.length ? `<h4>Soft skills the job asks for</h4><div class="kw miss">${r.softMiss.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
     <h4>Checks</h4><ul class="checks">${r.checks.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul>
     <p class="atsnote">This is a guide, not a promise. Each employer sets up its system differently, and a person still reads your CV. Never add skills you do not have.</p>`;
+  keepSc.forEach(([e, t]) => { e.scrollTop = t; });
   requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $('#atsout .fg'); if (fg) fg.style.strokeDashoffset = C * (1 - r.total / 100); }));
-  if (matchMedia('(max-width:860px)').matches) $('#atsout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!opt.keep && matchMedia('(max-width:860px)').matches) $('#atsout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- ATS coach: raise my score ---------- */
+const COACH = { picks: new Set(), soft: new Set(), row: '' };
+const gapOf = (r, n) => { const p = r.parts.find(x => x[0].startsWith(n)); return p ? p[2] - p[1] : 0; };
+function jdForm(label, jd) {
+  const parts = String(label).split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  let m = null; try { m = String(jd).match(new RegExp('(?<![A-Za-z0-9])' + parts.join('[\\s/.-]*') + '(?![A-Za-z0-9])', 'i')); } catch (e) { }
+  let t = (m ? m[0] : String(label)).replace(/\s+/g, ' ').trim();
+  if (t === t.toLowerCase()) t = t.charAt(0).toUpperCase() + t.slice(1);
+  return t;
+}
+function skillTargets(cv) {
+  const out = [];
+  cv.sections.forEach((s, si) => { if (s.type === 'skills' && !s.hidden) s.rows.forEach((rw, ri) => out.push({ id: si + ':' + ri, name: s.heading + (rw.label ? ': ' + rw.label : ''), lang: /language/i.test(s.heading + ' ' + rw.label) })); });
+  return out;
+}
+const GENERIC = new Set('management|manager|skill|skills|experience|knowledge|working|work|system|systems|tool|tools|process|processes'.split('|'));
+function bestRow(cv, word) {
+  const ws = normWords(word).filter(w => !GENERIC.has(w) && !STOP.has(w)); let best = '', top = 0;
+  cv.sections.forEach((s, si) => { if (s.type !== 'skills' || s.hidden || /language/i.test(s.heading)) return; s.rows.forEach((rw, ri) => { const have = new Set(normWords(rw.label + ' ' + plain(rw.items))); const n = ws.filter(w => have.has(w)).length; if (n > top) { top = n; best = si + ':' + ri; } }); });
+  return best;
+}
+function addSkills(cv, words, target) {
+  if (target === 'auto') { const groups = new Map(); words.forEach(w => { const t = bestRow(cv, w) || 'new'; groups.set(t, [...(groups.get(t) || []), w]); }); for (const [t, ws] of groups) addSkills(cv, ws, t); return; }
+  let row = null;
+  if (/^\d+:\d+$/.test(target || '')) { const [si, ri] = target.split(':').map(Number); const sec = cv.sections[si]; row = sec && sec.type === 'skills' ? sec.rows[ri] : null; }
+  if (!row) {
+    let sec = cv.sections.find(s => s.type === 'skills' && !s.hidden && !/language/i.test(s.heading)) || cv.sections.find(s => s.type === 'skills' && !s.hidden);
+    if (!sec) {
+      sec = { id: uid('s'), type: 'skills', heading: 'Skills', tip: 'Group your skills under short labels. Use the same words as the job advert, so ATS systems can match them.', rows: [] };
+      const at = cv.sections.findIndex(s => s.type === 'entries'); cv.sections.splice(at < 0 ? cv.sections.length : at, 0, sec);
+    }
+    const name = target === 'strengths' ? 'Strengths' : 'Other skills';
+    row = sec.rows.find(x => x.label === name);
+    if (!row) { row = { label: sec.rows.length ? name : '', items: '' }; sec.rows.push(row); }
+  }
+  const have = plain(row.items).toLowerCase();
+  const add = words.filter(w => !have.includes(w.toLowerCase()));
+  row.items = [String(row.items || '').trim().replace(/[,;.]\s*$/, ''), ...add].filter(Boolean).join(', ');
+}
+function addSoft(cv, list) {
+  const ph = list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0];
+  const sec = cv.sections.find(s => s.type === 'text' && !s.hidden);
+  if (sec) sec.text = String(sec.text || '').trim().replace(/([^.!?])$/, '$1.') + ` Known for ${ph}.`;
+  else addSkills(cv, list.map(w => w.charAt(0).toUpperCase() + w.slice(1)), 'strengths');
+}
+function contactMissing(text) {
+  const m = [];
+  if (!/[\w.+-]+@[\w-]+\.[\w.]+/.test(text)) m.push(['email', 'Email', 'you@email.com', 'email']);
+  if (!/(\+?\d[\d\s().-]{8,}\d)/.test(text)) m.push(['phone', 'Phone', '07700 900123', 'tel']);
+  if (!/\b[A-Z][a-zA-Z]+,\s*(?:[A-Z]{2}\b|[A-Z][a-zA-Z]+)/.test(topLines(text)) && !/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(text)) m.push(['location', 'Town or city', 'Leeds, UK', 'text']);
+  if (!/linkedin\.com\/in\//i.test(text)) m.push(['linkedin', 'LinkedIn', 'linkedin.com/in/yourname', 'url']);
+  return m;
+}
+function contactCheck(f, val) {
+  if (!val) return 'Type it in first.';
+  if (f === 'email' && !/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(val)) return 'That email does not look right.';
+  if (f === 'phone' && val.replace(/\D/g, '').length < 9) return 'That phone number looks too short.';
+  if (f === 'location' && !/^[^,]+,\s*\S/.test(val) && !/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/i.test(val)) return 'Write it as town and country, for example Leeds, UK.';
+  if (f === 'linkedin' && /\s/.test(val.trim())) return 'Paste your LinkedIn link, for example linkedin.com/in/yourname.';
+  return '';
+}
+function addContact(cv, f, val) {
+  const h = cv.header; h.contacts = h.contacts || []; h.links = h.links || [];
+  if (f === 'email') h.contacts.push({ text: val, url: 'mailto:' + val });
+  if (f === 'phone') h.contacts.push({ text: val, url: 'tel:' + val.replace(/[^\d+]/g, '') });
+  if (f === 'location') h.contacts.unshift({ text: val.split(',').map(x => x.trim()).map((x, i) => i && x.length <= 3 ? x.toUpperCase() : x.charAt(0).toUpperCase() + x.slice(1)).join(', '), url: '' });
+  if (f === 'linkedin') {
+    let t = val.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*?$/, m => m.startsWith('/') ? m.replace(/[?#].*$/, '').replace(/\/+$/, '') : '');
+    if (!/linkedin\.com\/in\//i.test(t)) t = 'linkedin.com/in/' + t.replace(/^.*\//, '').replace(/^@/, '');
+    h.links.push({ label: 'LinkedIn', text: t, url: 'https://www.' + t });
+  }
+}
+function weakBullets(cv) {
+  const out = [];
+  cv.sections.forEach((s, si) => {
+    if (s.type !== 'entries' || s.hidden || /educat|training|qualif/i.test(s.heading)) return;
+    s.items.forEach((it, ei) => (it.bullets || []).forEach((b, bi) => {
+      const p = plain(b).trim(); if (p.length < 25) return;
+      const num = /\d/.test(p) && /(%|£|\$|€|\b\d{2,}\b|\d+\s*(k|m)\b)/i.test(p), verb = VERBS.has((p.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, ''));
+      if (!num || !verb) out.push({ si, ei, bi, b, num, where: [it.title, it.subtitle].filter(Boolean).join(', '), need: !num && !verb ? 'Add a number, and start with an action word' : !num ? 'Add a number' : 'Start with an action word' });
+    }));
+  });
+  return out.sort((a, b) => a.num - b.num);
+}
+const chipList = (act, list, set) => `<div class="kw pick">${list.map((k, i) => `<button type="button" data-act="${act}" data-k="${i}" class="${set.has(k) ? 'on' : ''}">${esc(act === 'fxkw' ? jdForm(k, ATS.jd) : k.charAt(0).toUpperCase() + k.slice(1))}</button>`).join('')}</div>`;
+function coachApp(v, r, title, jd) {
+  const cv = v.cv, text = cvText(cv), fixes = [], g = n => gapOf(r, n);
+  const sim = clone(cv);
+  if (title.trim() && g('Job title')) sim.header.title = title.trim();
+  if (r.missing.length) addSkills(sim, r.missing.map(k => jdForm(k, jd)), '');
+  if (r.softMiss.length) addSoft(sim, r.softMiss);
+  const pot = Math.max(r.total, Math.min(100, atsScore(cvText(sim), title, jd, 'app').total + g('Contact') + g('Impact')));
+  if (title.trim() && g('Job title')) fixes.push(`<div class="fix"><div class="fh"><b>Job title</b><em>+${g('Job title')}</em></div>
+    <p>Recruiters search for the exact title <b>${esc(title.trim())}</b>. ${cv.header.title ? `Under your name it now says "${esc(cv.header.title)}". ` : ''}If this is the job you do, or your next step, put it under your name.</p>
+    <div><button class="btn sm go" data-act="fxtitle">Put it under my name</button></div></div>`);
+  if (r.missing.length) {
+    const T = skillTargets(cv), def = T.some(t => t.id === COACH.row) || COACH.row === 'new' ? COACH.row : 'auto';
+    const n = r.missing.filter(k => COACH.picks.has(k)).length;
+    fixes.push(`<div class="fix"><div class="fh"><b>Keywords from the job</b><em>up to +${g('Keywords')}</em></div>
+    <p>Tap the ones you really have. Leave the rest out.</p>${chipList('fxkw', r.missing, COACH.picks)}
+    <div class="frow"><select id="fxrow" aria-label="Where to add them"><option value="auto"${def === 'auto' ? ' selected' : ''}>Best place for each</option>${T.map(t => `<option value="${t.id}"${t.id === def ? ' selected' : ''}>Add to ${esc(t.name)}</option>`).join('')}<option value="new"${def === 'new' ? ' selected' : ''}>Add as a new line: Other skills</option></select>
+    <button class="btn sm go" data-act="fxkwadd">${n ? `Add ${n} to my CV` : 'Add to my CV'}</button></div>
+    <p class="atsnote">Even better: also use them in a bullet about real work you did. Recruiters trust that more than a list.</p></div>`);
+  }
+  if (r.softMiss.length) {
+    const hasText = cv.sections.some(s => s.type === 'text' && !s.hidden), n = r.softMiss.filter(k => COACH.soft.has(k)).length;
+    fixes.push(`<div class="fix"><div class="fh"><b>Soft skills</b><em>up to +${g('Soft')}</em></div>
+    <p>The job asks for these. Tap the ones that describe you and they go in your ${hasText ? 'profile' : 'skills'}.</p>${chipList('fxsoft', r.softMiss, COACH.soft)}
+    <div><button class="btn sm go" data-act="fxsoftadd">${n ? `Add ${n} to my ${hasText ? 'profile' : 'skills'}` : `Add to my ${hasText ? 'profile' : 'skills'}`}</button></div></div>`);
+  }
+  const cm = contactMissing(text);
+  if (cm.length && g('Contact')) fixes.push(`<div class="fix"><div class="fh"><b>Contact details</b><em>+${g('Contact')}</em></div>
+    <p>Recruiters need to reach you, and some filters use your location.</p>
+    ${cm.map(([f, lab, ph, type]) => `<div class="frow"><input data-fxc="${f}" type="${type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'text'}" placeholder="${esc(lab)}: ${esc(ph)}" aria-label="${esc(lab)}" autocomplete="off"><button class="btn sm go" data-act="fxcontact" data-f="${f}">Add</button></div>`).join('')}</div>`);
+  const wb = g('Impact') ? weakBullets(cv).slice(0, 4) : [];
+  if (wb.length) fixes.push(`<div class="fix"><div class="fh"><b>Numbers and action words</b><em>up to +${g('Impact')}</em></div>
+    <p>Recruiters love proof. Add a real number: how many, how much, how often or how fast. Start with a word like led, built, cut or improved.</p>
+    ${wb.map(w => `<label class="fb"><span>${esc(w.where)} · ${w.need}</span><textarea data-fx="bullet" data-s="${w.si}" data-e="${w.ei}" data-b="${w.bi}" rows="3">${esc(w.b)}</textarea></label>`).join('')}
+    <p class="atsnote">Your change is saved when you tap outside the box.</p></div>`);
+  const need = yearsNeeded(jd), has = yearsShown(text);
+  if (need && has < need) fixes.push(`<div class="fix"><div class="fh"><b>Years of experience</b></div>
+    <p>The job asks for ${need}+ years and your CV shows about ${has}. If you have older jobs, add them with month and year. If you do not, apply anyway when the rest fits. Many employers treat years as a guide.</p></div>`);
+  const t = r.total;
+  const msg = t >= 90 ? (fixes.length ? `<b>${t}. You are in great shape for this job.</b> Anything below is optional polish.` : `<b>${t}. Nothing left to fix.</b> Your CV is ready for this job. Good luck!`)
+    : pot >= 90 ? `<b>You are at ${t}.</b> If the right things below are true for you, this CV can reach about ${pot}. Let's get you there.`
+    : `<b>You are at ${t}.</b> With every fix that is true for you, this CV can reach about ${pot}. ${pot >= 80 ? 'That is still a strong match.' : 'That is OK.'} This job asks for some things your CV does not show yet, and that tells you what to learn next.`;
+  return `<section class="coach"><div class="chd"><h4>Raise my score</h4><span class="cgoal">Goal 90+</span></div>
+    <p class="cmsg">${msg}</p>${t < 90 || fixes.length ? '<p class="atsnote">Only add what is true for you. Anything on your CV can come up in the interview.</p>' : ''}
+    ${fixes.join('')}
+    <div class="cfoot"><button class="btn sm" data-act="fxundo"${hist.past.length ? '' : ' disabled'}>Undo last change</button><button class="btn sm" data-act="fxshow">See my CV</button></div></section>`;
+}
+function coachPlan(r, title) {
+  const g = n => gapOf(r, n), list = [];
+  if (g('Keywords')) list.push([g('Keywords'), 'Keywords', 'Add the missing keywords below that are true for you, in your skills and in your bullets.']);
+  if (title.trim() && g('Job title')) list.push([g('Job title'), 'Job title', `Put "${esc(title.trim())}" under your name or in your summary, if it fits you.`]);
+  if (g('Soft')) list.push([g('Soft'), 'Soft skills', `Show ${esc(r.softMiss.join(', '))} in your summary or in a bullet.`]);
+  if (g('Readable')) list.push([g('Readable'), 'Layout and headings', 'Fix the layout problems in the checks below. Use plain headings like Experience, Education and Skills.']);
+  if (g('Contact')) list.push([g('Contact'), 'Contact details', 'Add the contact details named in the checks below.']);
+  if (g('Impact')) list.push([g('Impact'), 'Numbers and action words', 'Add real numbers to more bullets, and start them with words like led, built or improved.']);
+  if (g('Length')) list.push([g('Length'), 'Length', 'See the length note in the checks below.']);
+  if (!list.length) return `<section class="coach"><div class="chd"><h4>Raise this score</h4><span class="cgoal">Goal 90+</span></div><p class="cmsg"><b>${r.total}. Nothing left to fix.</b> This CV is ready for this job.</p></section>`;
+  list.sort((a, b) => b[0] - a[0]);
+  return `<section class="coach"><div class="chd"><h4>Raise this score</h4><span class="cgoal">Goal 90+</span></div>
+    <p class="cmsg"><b>${r.total >= 90 ? r.total + '. Already strong.' : 'You are at ' + r.total + '.'}</b> Here is where the points are, biggest first. Only add what is true.</p>
+    <ol class="plan">${list.map(([n, h, t]) => `<li><b>${h}</b> <em>up to +${n}</em><span>${t}</span></li>`).join('')}</ol>
+    <p class="atsnote">Want the checker to add them for you? Make this CV in Element CV, then check it again with "A CV in this app".</p></section>`;
+}
+function applyFix(fn, msg) {
+  const v = S.cvs.find(x => x.id === ATS.cvId); if (!v) return;
+  snapshot(); fn(v.cv);
+  if (v === V) { renderContent(); changed(true); } else { v.updated = new Date().toISOString(); dirty = true; saveUI(); later('persist', () => persist(), 2500); }
+  snapshot(); renderSel(); runAts({ keep: true }); if (msg) toast(msg);
+}
+function coachCount() {
+  const r = ATS.r; if (!r) return;
+  const a = $('[data-act=fxkwadd]'), n = r.missing.filter(k => COACH.picks.has(k)).length; if (a) a.textContent = n ? `Add ${n} to my CV` : 'Add to my CV';
+  const b = $('[data-act=fxsoftadd]'); if (b) { const m = r.softMiss.filter(k => COACH.soft.has(k)).length, w = b.textContent.includes('profile') ? 'profile' : 'skills'; b.textContent = m ? `Add ${m} to my ${w}` : `Add to my ${w}`; }
+}
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.dataset || t.dataset.fx !== 'bullet') return;
+  const s = +t.dataset.s, en = +t.dataset.e, bi = +t.dataset.b, val = t.value.replace(/\s+/g, ' ').trim();
+  if (!val) return;
+  applyFix(cv => { const it = cv.sections[s] && cv.sections[s].items[en]; if (it && it.bullets) it.bullets[bi] = val; }, 'Bullet updated.');
+});
+document.addEventListener('keydown', e => {
+  const t = e.target; if (e.key === 'Enter' && t.dataset && t.dataset.fxc) { e.preventDefault(); const b = t.parentElement.querySelector('[data-act=fxcontact]'); if (b) b.click(); }
+});
+function coachClick(a, b) {
+  const r = ATS.r; if (!r) return;
+  if (a === 'fxkw' || a === 'fxsoft') { const k = (a === 'fxkw' ? r.missing : r.softMiss)[+b.dataset.k], set = a === 'fxkw' ? COACH.picks : COACH.soft; set.has(k) ? set.delete(k) : set.add(k); b.classList.toggle('on', set.has(k)); coachCount(); return; }
+  if (a === 'fxkwadd') {
+    const words = r.missing.filter(k => COACH.picks.has(k)); if (!words.length) { toast('Tap the keywords you really have first.'); return; }
+    COACH.row = ($('#fxrow') || {}).value || ''; const forms = words.map(k => jdForm(k, ATS.jd));
+    words.forEach(k => COACH.picks.delete(k));
+    applyFix(cv => addSkills(cv, forms, COACH.row), `Added ${forms.length} keyword${forms.length === 1 ? '' : 's'} to your skills.`); return;
+  }
+  if (a === 'fxsoftadd') {
+    const list = r.softMiss.filter(k => COACH.soft.has(k)); if (!list.length) { toast('Tap the soft skills that describe you first.'); return; }
+    list.forEach(k => COACH.soft.delete(k)); applyFix(cv => addSoft(cv, list), 'Added to your CV.'); return;
+  }
+  if (a === 'fxtitle') { applyFix(cv => { cv.header.title = ATS.title.trim(); }, 'Job title added under your name.'); return; }
+  if (a === 'fxcontact') {
+    const f = b.dataset.f, inp = $(`[data-fxc="${f}"]`), val = inp ? inp.value.trim() : '', err = contactCheck(f, val);
+    if (err) { toast(err); if (inp) inp.focus(); return; }
+    applyFix(cv => addContact(cv, f, val), 'Added to your contact details.'); return;
+  }
+  if (a === 'fxundo') { if (!hist.past.length) return; $('#undo').click(); setTimeout(() => { if (S.cvs.some(x => x.id === ATS.cvId)) runAts({ keep: true }); toast('Undone.'); }, 120); return; }
+  if (a === 'fxshow') {
+    const id = ATS.cvId; closeAts(); if (!V || V.id !== id) pick(id);
+    const pv = $('.mode [data-mode=preview]'); if (pv) pv.click(); return;
+  }
 }
 
 /* ---------- start ---------- */
