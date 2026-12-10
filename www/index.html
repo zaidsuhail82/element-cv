@@ -1408,6 +1408,9 @@ function normPairs(t) {
   const raw = s.replace(/[^A-Za-z0-9+#.]+/g, ' ').replace(/\.(?=\s)/g, ' ').split(' ').filter(Boolean);
   return raw.map(w => { let l = w.toLowerCase(); for (const [x, y] of BRIT) l = l.replace(x, y); return [w, stem(l)]; });
 }
+const VAGUE = new Set('through|innovative|innovate|innovation|solve|solving|complex|robust|strong|excellent|great|good|proven|deep|ensure|ensuring|help|helping|drive|driving|driven|leading|passionate|exciting|dynamic|fast|paced|highly|motivated|successful|effective|effectively|efficient|ability|able|seeking|looking|join|joining|make|making|use|using|used|based|related|relevant|required|requirement|preferred|desirable|essential|ideal|ideally|candidate|apply|application|opportunity|offer|offering|benefit|salary|competitive|provide|providing|support|supporting|wider|wide|range|variety|various|multiple|key|core|day|daily|end|real|cutting|edge|state|art|latest|new|exceptional|outstanding|world|class|leading|enable|enabling|empower|unlock|transform|transforming|shape|shaping|impactful|meaningful|ambitious|curious|bring|bringing|partner|partnering|across|closely|together|grow|growing|scale|scaling|build|building|deliver|delivering|own|owning|lead|define|defining|identify|identifying|understand|understanding|knowledge|experience|experienced|familiarity|familiar|exposure|proficiency|proficient|demonstrable|demonstrated|track|record|year|plus|hand|hands|minimum|least'.split('|').map(stem));
+const JD_GENERIC = new Set('tool|tools|solution|solutions|leader|leaders|qualification|qualifications|capability|capabilities|environment|environments|company|companies|business|businesses|organisation|organization|people|colleague|colleagues|responsibility|responsibilities|opportunity|team|way|ways|thing|things|part|area|areas|level|levels|time|impact|value|values|mission|vision|culture|growth|career|careers|location|hybrid|remote|office|client|clients|customer|customers|stakeholder|stakeholders|product|products|service|services|technology|technologies|platform|platforms|system|systems|process|processes|project|projects|function|functions|member|members|individual|individuals|candidate|candidates|position|job|jobs|week|weeks|month|months|day|days|world|range|set|sets|insight|insights|outcome|outcomes|result|results|challenge|challenges|problem|problems|idea|ideas|approach|approaches|need|needs|goal|goals|objective|objectives|standard|standards|requirement|requirements|capacity|role|roles|operation|operations|initiative|initiatives|domain|domains|space|field|fields|market|markets|industry|industries'.split('|').map(stem));
+const kwGood = k => { const w = k.split(' '); return w.length > 1 ? !w.some(x => VAGUE.has(x)) && !w.every(x => JD_GENERIC.has(x)) : !VAGUE.has(w[0]) && !JD_GENERIC.has(w[0]); };
 function jdKeywords(jd, title) {
   const hay = ' ' + normWords(jd).join(' ') + ' ';
   const found = new Map(), tset = new Set(normWords(title || '').filter(w => !STOP.has(w)));
@@ -1422,8 +1425,8 @@ function jdKeywords(jd, title) {
     if (n2 && ok(n2)) { const k = w + ' ' + n2; bi.set(k, (bi.get(k) || 0) + 1); if (!first.has(k)) first.set(k, (pr[i][0] + ' ' + pr[i + 1][0]).toLowerCase()); }
   }
   const inTitle = k => k.split(' ').every(w => tset.has(w));
-  for (const [k, n] of bi) if (n >= 2 && !inTitle(k)) add(k, first.get(k), 1 + n * 0.8, false);
-  for (const [k, n] of freq) if (n >= 3 && !inTitle(k)) add(k, first.get(k), n * 0.6, false);
+  for (const [k, n] of bi) if (n >= 2 && !inTitle(k) && kwGood(k)) add(k, first.get(k), 1 + n * 0.8, false);
+  for (const [k, n] of freq) if (n >= 3 && !inTitle(k) && kwGood(k)) add(k, first.get(k), n * 0.6, false);
   for (const sk of SOFT) found.delete(phraseKey(sk));
   let list = [...found.entries()].sort((a, b) => b[1].w - a[1].w);
   const keys = list.map(([k]) => k);
@@ -1453,7 +1456,7 @@ function atsScore(cvText, title, jd, kind) {
   const words = (text.match(/[A-Za-zÀ-ž0-9][A-Za-zÀ-ž0-9'’+#.\-]*/g) || []).length;
   // Can the text be read at all
   let readable = 15; const odd = (text.match(/[\uE000-\uF8FF\uFFFD]/g) || []).length, cid = /\(cid:\d+\)/.test(text);
-  const glued = (text.match(/\S{32,}/g) || []).filter(w => !/https?:|www\.|@/.test(w)).length;
+  const glued = (text.match(/\S{16,}/g) || []).filter(w => !/https?:|www\.|@|[\/|,;:_\-]|\.[a-z]/i.test(w) && (/^[A-Za-z]{22,}$/.test(w) || (w.match(/[a-z][A-Z]/g) || []).length >= 2)).length;
   if (words < 80) { readable = 0; chk('bad', 'Very little text could be read. If this is a scanned image or a picture of a CV, most ATS systems will see a blank page. Use a text based PDF or a Word file.'); }
   else {
     if (cid || odd > 3) { readable -= 6; chk('bad', 'Some letters come out as odd symbols. That usually means icons or special fonts that ATS systems cannot read.'); }
@@ -1603,7 +1606,7 @@ function runAts(opt = {}) {
   else if (ATS.src === 'file') { if (!ATS.fileText) { toast('Choose a CV file first.'); return; } text = ATS.fileText; who = ATS.fileName; kind = ATS.fileKind; }
   else { text = ($('#atspaste') || {}).value || ''; who = 'Pasted CV'; if (text.trim().length < 50) { toast('Paste the CV text first.'); return; } }
   if (jd.trim().length < 80) { toast('Paste the job description first. The more of it you paste, the better the check.'); $('#atsjd').focus(); return; }
-  const r = atsScore(text, title, jd, kind); ATS.missing = r.missing;
+  const r = atsScore(text, title, jd, kind); ATS.missing = r.missing; ATS.text = text; ATS.who = who; ATS.kind = kind;
   const prev = opt.keep ? ATS.last : null;
   if (!opt.keep) { COACH.picks.clear(); COACH.soft.clear(); ATS.first = r.total; }
   ATS.last = r.total; ATS.r = r; ATS.title = title; ATS.jd = jd;
@@ -1764,12 +1767,147 @@ function coachPlan(r, title) {
   if (g('Contact')) list.push([g('Contact'), 'Contact details', 'Add the contact details named in the checks below.']);
   if (g('Impact')) list.push([g('Impact'), 'Numbers and action words', 'Add real numbers to more bullets, and start them with words like led, built or improved.']);
   if (g('Length')) list.push([g('Length'), 'Length', 'See the length note in the checks below.']);
-  if (!list.length) return `<section class="coach"><div class="chd"><h4>Raise this score</h4><span class="cgoal">Goal 90+</span></div><p class="cmsg"><b>${r.total}. Nothing left to fix.</b> This CV is ready for this job.</p></section>`;
+  if (!list.length) return `<section class="coach"><div class="chd"><h4>Raise this score</h4><span class="cgoal">Goal 90+</span></div><p class="cmsg"><b>${r.total}. Nothing left to fix.</b> This CV is ready for this job.</p>${importCta()}</section>`;
   list.sort((a, b) => b[0] - a[0]);
   return `<section class="coach"><div class="chd"><h4>Raise this score</h4><span class="cgoal">Goal 90+</span></div>
     <p class="cmsg"><b>${r.total >= 90 ? r.total + '. Already strong.' : 'You are at ' + r.total + '.'}</b> Here is where the points are, biggest first. Only add what is true.</p>
-    <ol class="plan">${list.map(([n, h, t]) => `<li><b>${h}</b> <em>up to +${n}</em><span>${t}</span></li>`).join('')}</ol>
-    <p class="atsnote">Want the checker to add them for you? Make this CV in Element CV, then check it again with "A CV in this app".</p></section>`;
+    ${importCta()}
+    <div class="fix"><div class="fh"><b>Where the points are</b></div><ol class="plan">${list.map(([n, h, t]) => `<li><b>${h}</b> <em>up to +${n}</em><span>${t}</span></li>`).join('')}</ol></div></section>`;
+}
+function importCta() {
+  const what = ATS.kind === 'pdf' ? 'a PDF' : ATS.kind === 'docx' ? 'a Word file' : 'pasted text';
+  return `<div class="fix"><div class="fh"><b>Let the app fix it</b></div>
+    <p>The app cannot change ${what}, but it can make an editable copy of this CV. Then you tap to add what is missing and watch the score go up. Your original stays as it is.</p>
+    <div><button class="btn sm go" data-act="fximport">Make an editable copy</button></div>
+    <p class="atsnote">Check the copy once. Layouts from other apps do not always come across perfectly.</p></div>`;
+}
+/* ---------- turn CV text into an Element CV ---------- */
+const HEADS = [
+  ['text', /^(profile|personal profile|professional profile|career profile|summary|professional summary|career summary|executive summary|profile summary|about me|about|objective|career objective|personal statement)$/],
+  ['skills', /^(skills|key skills|technical skills|core skills|skills and tools|tools and skills|core competencies|competencies|key competencies|areas of expertise|expertise|technical expertise|technologies|tech stack|tools|digital skills|it skills|languages|language skills|skills summary|skills and abilities|skills and qualities)$/],
+  ['entries', /^(experience|work experience|professional experience|relevant experience|employment|employment history|work history|career history|experience highlights|projects|key projects|selected projects|personal projects|academic projects|education|education and training|academic background|academic qualifications|education and qualifications|qualifications|volunteering|volunteer experience|voluntary work|leadership|leadership experience|research|research experience|teaching experience)$/],
+  ['list', /^(certifications|certificates|certification|licences|licenses|licences and certifications|certifications and training|training|courses|awards|honours|honors|awards and honours|achievements|key achievements|publications|interests|hobbies|hobbies and interests|additional information|other information|languages and interests|references|memberships|professional memberships|activities)$/]
+];
+const BUL = /^\s*(?:[•·▪●◦○■□➤►▸‣⁃*\-–]|\d{1,2}[.)])\s+/;
+const MONTHW = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+const DATE1 = `(?:\\b(?:${MONTHW})\\.?,?\\s+\\d{4}|\\d{1,2}\\/\\d{4}|(?:19|20)\\d{2})`;
+const DRANGE = new RegExp(`${DATE1}\\s*(?:–|-|—|to|until)\\s*(?:${DATE1}|present|current|now|today|ongoing)`, 'i');
+const DONE = new RegExp(`(?:^|[\\s|(,])(${DATE1})\\)?\\s*$`, 'i');
+function headType(line) {
+  const t = line.trim().replace(/[:|]+$/, '').replace(/\s*&\s*/g, ' and ').replace(/\s+/g, ' ').toLowerCase();
+  if (!t || t.length > 42 || /\d/.test(t)) return null;
+  for (const [type, re] of HEADS) if (re.test(t)) return type;
+  if (line.trim() === line.trim().toUpperCase() && /^[A-Z][A-Z &/]{2,34}$/.test(line.trim())) {
+    if (/experience|employment|history|project|education|qualification|volunteer/.test(t)) return 'entries';
+    if (/skill|competenc|expertise|tool|technolog/.test(t)) return 'skills';
+    if (/profile|summary|about|objective|statement/.test(t)) return 'text';
+    if (/certif|licen|award|honou?r|achiev|interest|hobb|language|reference|publication|training|course|member|activit|additional|other/.test(t)) return 'list';
+  }
+  return null;
+}
+const titleCase = h => h.trim().replace(/[:|]+$/, '').toLowerCase().replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(And|Of|The|In)\b/g, w => w.toLowerCase()).replace(/^./, c => c.toUpperCase());
+const cleanMd = t => String(t).replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
+function headerBits(lines, h) {
+  for (const raw of lines) {
+    const parts = raw.split(/\s+[|•·◆]\s+|\s{3,}|\t/).map(x => x.trim()).filter(Boolean);
+    for (let p of parts) {
+      p = p.replace(/^(e-?mail|email address|phone|mobile|tel|telephone|address|location|linkedin|github|portfolio|website|web)\s*:\s*/i, '');
+      if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(p)) { const e = p.match(/[\w.+-]+@[\w-]+\.[\w.]+/)[0]; h.contacts.push({ text: e, url: 'mailto:' + e }); }
+      else if (/linkedin\.com|github\.com|https?:\/\/|www\.|\.(com|io|dev|net|org|co\.uk|me)(\/|$)/i.test(p) && !/\s/.test(p)) {
+        const t = p.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+        const label = /linkedin/i.test(t) ? 'LinkedIn' : /github/i.test(t) ? 'GitHub' : 'Website';
+        h.links.push({ label, text: t, url: 'https://' + (/linkedin/i.test(t) ? 'www.' : '') + t });
+      }
+      else if (p.replace(/\D/g, '').length >= 9 && /^[+\d\s().-]+$/.test(p)) h.contacts.push({ text: p, url: 'tel:' + p.replace(/[^\d+]/g, '') });
+      else if (/^[A-Z][A-Za-z .'-]+,\s*[A-Z][A-Za-z .'-]+$/.test(p) || /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/.test(p)) h.contacts.unshift({ text: p, url: '' });
+      else if (!h.title && p.length <= 70) h.title = p;
+      else h.status = h.status ? h.status + ' | ' + p : p;
+    }
+  }
+}
+function cvFromText(text) {
+  const lines = String(text).replace(/\r/g, '').split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l && !/^page \d+( of \d+)?$/i.test(l));
+  const cv = { header: { name: '', title: '', status: '', contacts: [], links: [], photo: '' }, sections: [] };
+  let i = 0; const top = [];
+  while (i < lines.length && !headType(lines[i])) top.push(lines[i++]);
+  let intro = [];
+  if (top.length) {
+    let k = 0;
+    if (!/@|\d{5,}|https?:|www\./.test(top[0]) && top[0].length <= 60) { cv.header.name = top[0].replace(/\s*[|,].*$/, ''); if (cv.header.name === cv.header.name.toUpperCase()) cv.header.name = cv.header.name.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (m, a, b) => a + b.toUpperCase()); k = 1; }
+    const short = [], long = [];
+    for (const l of top.slice(k)) ((l.length > 110 && !/@|linkedin|\+?\d{9,}/i.test(l)) ? long : short).push(l);
+    if (short.length && !/@|\d{6,}|linkedin|https?:|www\.|[|•·]/i.test(short[0]) && short[0].length <= 70 && !/,\s*[A-Z]/.test(short[0])) cv.header.title = short.shift();
+    headerBits(short, cv.header); intro = long;
+  }
+  if (intro.length) cv.sections.push({ type: 'text', heading: 'Profile', text: intro.join(' ') });
+  let sec = null;
+  const push = () => { if (sec) cv.sections.push(sec); };
+  for (; i < lines.length; i++) {
+    const l = lines[i], ht = headType(l);
+    if (ht) { push(); sec = { type: ht, heading: titleCase(l), buf: [] }; continue; }
+    if (sec) sec.buf.push(l);
+  }
+  push();
+  cv.sections = cv.sections.map((x, n) => buildSection(x)).filter(Boolean);
+  const TIPS = {};
+  TPLS.forEach(t => t.cv.sections.forEach(z => { const key = z.type + (/educat/i.test(z.heading) ? 'edu' : ''); if (!TIPS[key]) TIPS[key] = z.tip; }));
+  cv.sections.forEach(z => { z.id = uid('s'); z.tip = TIPS[z.type + (/educat|qualif/i.test(z.heading) ? 'edu' : '')] || TIPS[z.type] || ''; });
+  return cv;
+}
+function buildSection(x) {
+  const L = x.buf || [];
+  if (x.type === 'text') { const t = x.text || L.map(l => l.replace(BUL, '')).join(' ').replace(/(\w)- (\w)/g, '$1$2'); return t.trim() ? { type: 'text', heading: x.heading, text: cleanMd(t) } : null; }
+  if (x.type === 'skills') {
+    const rows = [], loose = [];
+    for (const raw of L) {
+      const l = raw.replace(BUL, ''), m = l.match(/^([^:]{2,32}):\s*(.+)$/);
+      if (m) rows.push({ label: cleanMd(m[1]), items: cleanMd(m[2]) });
+      else if (rows.length && /^[a-z(&,]/.test(l)) rows[rows.length - 1].items += ' ' + cleanMd(l);
+      else loose.push(cleanMd(l).replace(/[,;.]$/, ''));
+    }
+    if (loose.length) rows.push({ label: rows.length ? 'Other skills' : '', items: loose.join(', ') });
+    return rows.length ? { type: 'skills', heading: x.heading, rows } : null;
+  }
+  if (x.type === 'list') {
+    const items = [];
+    for (const raw of L) { const b = BUL.test(raw), l = cleanMd(raw.replace(BUL, '')); if (!b && items.length && /^[a-z(&,]/.test(l)) items[items.length - 1].text += ' ' + l; else items.push({ text: l }); }
+    return items.length ? { type: 'list', heading: x.heading, items } : null;
+  }
+  const items = [], edu = /educat|qualif|training|academic/i.test(x.heading); let cur = null, lastB = false;
+  const fresh = () => ({ title: '', dates: '', subtitle: '', meta: '', tech: '', note: '', links: [], bullets: [], _h: 0 });
+  for (const raw of L) {
+    const isB = BUL.test(raw), l = cleanMd(raw.replace(BUL, ''));
+    if (isB) { if (!cur) { cur = fresh(); } cur.bullets.push(l); lastB = true; continue; }
+    if (lastB && /^[a-z0-9(&,]/.test(l)) { cur.bullets[cur.bullets.length - 1] += ' ' + l; continue; }
+    let d = (l.match(DRANGE) || [])[0] || '', rest = l;
+    if (!d) { const m = l.match(DONE); if (m && l.length < 90) d = m[1]; }
+    const fw = (l.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, ''), sentence = l.length > 70 || (/[.!?]$/.test(l) && l.length > 30) || (VERBS.has(fw) && l.length > 25);
+    if (cur && cur.title && !d && sentence) { if (edu && !cur.bullets.length) { cur.note = (cur.note ? cur.note + ' ' : '') + l; continue; } cur.bullets.push(l); lastB = true; continue; }
+    if (cur && (lastB || (d && cur.dates) || cur._h >= 3)) { items.push(cur); cur = null; }
+    if (!cur) cur = fresh();
+    if (d) { cur.dates = d.replace(/\s*(?:-|—|to|until)\s*/i, ' – ').replace(/\s+–\s+/, ' – ').replace(/^./, c => c.toUpperCase()).replace(/–\s*(present|current|now|today|ongoing)$/i, (m, w) => '– ' + w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()); rest = l.replace(d, '').replace(/[|,–—\-()\s]+$/, '').replace(/^[|,–—\-()\s]+/, '').trim(); }
+    for (const part of rest ? rest.split(/\s+[|–—]\s+|\s+-\s+/).map(x => x.trim()).filter(Boolean) : []) {
+      if (!cur.title) cur.title = part; else if (!cur.subtitle) cur.subtitle = part; else if (!cur.meta) cur.meta = part; else cur.note = (cur.note ? cur.note + ' ' : '') + part;
+    }
+    cur._h++; lastB = false;
+  }
+  if (cur) items.push(cur);
+  items.forEach(it => delete it._h);
+  return items.length ? { type: 'entries', heading: x.heading, items } : null;
+}
+function importCv() {
+  const text = ATS.text || ''; if (text.trim().length < 50) { toast('There is not enough text in this CV to copy.'); return; }
+  const cv = cvFromText(text), words = (text.match(/\S+/g) || []).length;
+  if (!cv.sections.length) { toast('The headings in this CV could not be found, so it cannot be copied. Try pasting the text instead.', 6000); return; }
+  const look = TPLS.find(t => t.id === (words > 480 ? 'uk2' : 'uk1')) || TPLS[0];
+  const base = (cv.header.name ? cv.header.name + ' CV' : ATS.kind === 'paste' ? 'Pasted CV' : String(ATS.who || 'Imported CV').replace(/\.[a-z0-9]+$/i, '')) + ' (editable copy)';
+  let name = base, n = 2; while (S.cvs.some(c => c.name === name)) name = `${base} ${n++}`;
+  const v = { id: uid('c'), name, file: '', region: look.region || '', note: '', tpl: look.id, updated: new Date().toISOString(), style: Object.assign(clone(DEFAULT_STYLE), clone(look.style), { photo: false }), cv };
+  snapshot(); S.cvs.unshift(v); S.current = v.id; V = v; openKeys.clear(); openKeys.add('hdr');
+  loadFamily(v.style.font).catch(() => {}).then(() => { renderAll(); changed(true); });
+  snapshot();
+  ATS.src = 'app'; renderAtsSrc(); const sel = $('#atscv'); if (sel) sel.value = v.id;
+  runAts(); toast(`Made "${name}". Now tap what is true for you to raise the score.`, 5000);
 }
 function applyFix(fn, msg) {
   const v = S.cvs.find(x => x.id === ATS.cvId); if (!v) return;
@@ -1810,6 +1948,7 @@ function coachClick(a, b) {
     if (err) { toast(err); if (inp) inp.focus(); return; }
     applyFix(cv => addContact(cv, f, val), 'Added to your contact details.'); return;
   }
+  if (a === 'fximport') { importCv(); return; }
   if (a === 'fxundo') { if (!hist.past.length) return; $('#undo').click(); setTimeout(() => { if (S.cvs.some(x => x.id === ATS.cvId)) runAts({ keep: true }); toast('Undone.'); }, 120); return; }
   if (a === 'fxshow') {
     const id = ATS.cvId; closeAts(); if (!V || V.id !== id) pick(id);

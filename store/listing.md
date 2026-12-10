@@ -6,7 +6,7 @@ Element CV: CV & ATS Checker
 ## Short description (78/80)
 Free CV maker and ATS score checker. UK, US and European templates. Clean PDF.
 
-## Full description (2378/4000)
+## Full description (2480/4000)
 Make a clean, professional CV in minutes, then check how well it matches the job. Free, with no sign up and no ads.
 
 Recruiters look at a CV for about 7 seconds. That is where the 7 in our logo comes from. Element CV helps you use those seconds well: clear headings, bold job titles, dates on the right and your best numbers in bold.
@@ -26,7 +26,7 @@ CHECK YOUR ATS SCORE
 Big employers scan CVs with software before a person reads them. Paste the job title and the job advert, and Element CV scores your CV out of 100. It shows the keywords you are missing, the keywords you have, and what to fix. It also checks CVs that were not made in the app: upload a PDF or Word file, or paste the text.
 
 RAISE YOUR SCORE
-After the check, the app helps you close the gaps. Tap the missing keywords you really have and it adds them to the right line of your skills. Put the job title under your name, add soft skills to your profile, fill in missing contact details and make your bullets stronger, all with the score updating as you go. It never adds anything you did not choose.
+After the check, the app helps you close the gaps. Tap the missing keywords you really have and it adds them to the right line of your skills. Put the job title under your name, add soft skills to your profile, fill in missing contact details and make your bullets stronger, all with the score updating as you go. It never adds anything you did not choose. Got a CV made in Word or another app? One tap makes an editable copy, so you can raise its score too.
 
 MAKE IT YOURS
 • 10 colours, or pick any colour you like

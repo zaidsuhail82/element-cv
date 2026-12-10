@@ -51,6 +51,7 @@ There is no account, no sign up and no ads. Your CVs are saved on your own devic
 | **Save button** | Your work saves by itself, and the Save button lets you save any time and see that it worked. |
 | **ATS checker** | Score any CV out of 100 against a job advert, even a CV that was not made in this app. |
 | **Raise my score** | After the check, the app helps you close the gaps one tap at a time: keywords you really have, the job title, soft skills, contact details and stronger bullets. |
+| **Editable copy** | Turn a CV made in Word or any other app into an Element CV in one tap, then improve it here. |
 | **ATS friendly PDF** | Real text in one column, with real spaces between words, so screening software can read every word. |
 | **Private** | No account, no tracking, no server. Works without the internet. |
 | **Light and dark mode** | Follows your choice and remembers it. |
@@ -192,7 +193,7 @@ The score updates after every fix and shows how many points you have gained. **U
 
 It never adds anything on its own. You choose every keyword and skill, because anything on your CV can come up in the interview. If 90 is not possible without adding things that are not true, it says so, and tells you that 80 or more is still a strong match.
 
-For a PDF, Word file or pasted CV, the coach lists where the points are, biggest first, so you know what to change in the original file.
+**CVs made somewhere else.** For a PDF, Word file or pasted CV, tap **Make an editable copy**. The app reads the CV and builds an Element CV from it, with the name, contact details, profile, skills, jobs, bullets and education in place. Then every fix above works on the copy, and you can download it as a new PDF. The original file is never changed. Check the copy once, since layouts from other apps do not always come across perfectly.
 
 The score is a guide, not a promise. Each employer sets up its system in its own way, and a person still reads your CV. Only add keywords that are true for you.
 
