@@ -1424,7 +1424,7 @@ function atsScore(cvText, title, jd, kind) {
   const chk = (cls, t) => out.checks.push([cls, t]);
   const words = (text.match(/[A-Za-zÀ-ž0-9][A-Za-zÀ-ž0-9'’+#.\-]*/g) || []).length;
   // Can the text be read at all
-  let readable = 15; const odd = (text.match(/[-�]/g) || []).length, cid = /\(cid:\d+\)/.test(text);
+  let readable = 15; const odd = (text.match(/[\uE000-\uF8FF\uFFFD]/g) || []).length, cid = /\(cid:\d+\)/.test(text);
   const glued = (text.match(/\S{32,}/g) || []).filter(w => !/https?:|www\.|@/.test(w)).length;
   if (words < 80) { readable = 0; chk('bad', 'Very little text could be read. If this is a scanned image or a picture of a CV, most ATS systems will see a blank page. Use a text based PDF or a Word file.'); }
   else {
