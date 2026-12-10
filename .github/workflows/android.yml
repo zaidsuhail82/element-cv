@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       VERSION_CODE: ${{ github.run_number }}
       VERSION_NAME: 1.0.${{ github.run_number }}
@@ -57,3 +59,14 @@ jobs:
         with:
           name: element-cv-play-store-bundle
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Put the test APK on the Test build release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk element-cv-test.apk
+          gh release delete test-build --cleanup-tag --yes || true
+          gh release create test-build element-cv-test.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Test build $VERSION_NAME" \
+            --notes "Android test app, built from the latest code on main. Download element-cv-test.apk below and open it on your phone. Back up your CVs from the menu before you update."

@@ -1,15 +1,18 @@
 # Element CV: Play Store listing
 
-## App name (29/30)
-Element CV: CV & Résumé Maker
+## App name (28/30)
+Element CV: CV & ATS Checker
 
-## Short description (74/80)
-Free CV and résumé maker. UK, US and European templates. ATS friendly PDF.
+## Short description (78/80)
+Free CV maker and ATS score checker. UK, US and European templates. Clean PDF.
 
-## Full description (1552/4000)
-Make a clean, professional CV in minutes. Free, with no sign up and no ads.
+## Full description (2003/4000)
+Make a clean, professional CV in minutes, then check how well it matches the job. Free, with no sign up and no ads.
 
 Recruiters look at a CV for about 7 seconds. That is where the 7 in our logo comes from. Element CV helps you use those seconds well: clear headings, bold job titles, dates on the right and your best numbers in bold.
+
+ONE CV FOR EVERY KIND OF JOB
+Keep a separate CV for teaching, security, engineering or anything else, and switch between them from the menu.
 
 PICK A TEMPLATE
 • UK CV, 1 page and 2 pages, on A4
@@ -17,7 +20,10 @@ PICK A TEMPLATE
 • European CV (Europass style), 1 page and 2 pages, with an optional photo and CEFR language levels
 
 EVERY TEMPLATE COMES FILLED IN
-Each one has a full sample CV and tips under every section, such as how to write your links, phone and email so they work in the PDF. Just replace the sample text with your own.
+Each one has a full sample CV and tips under every section. Just replace the sample text with your own.
+
+CHECK YOUR ATS SCORE
+Big employers scan CVs with software before a person reads them. Paste the job title and the job advert, and Element CV scores your CV out of 100. It shows the keywords you are missing, the keywords you have, and what to fix. It also checks CVs that were not made in the app: upload a PDF or Word file, or paste the text.
 
 MAKE IT YOURS
 • 10 colours, or pick any colour you like
@@ -27,18 +33,20 @@ MAKE IT YOURS
 • Fit to 1 page or 2 pages with one tap
 • Save your own design as a template and use it again
 
+SAVE ANY TIME
+Your CV saves by itself, and the Save button shows you when your work is saved.
+
 PDFS THAT ATS SYSTEMS CAN READ
-Many companies scan CVs with software before a person sees them. Element CV makes real text PDFs, in one column, with real spaces between words, so that software can read every word.
+Element CV makes real text PDFs, in one column, with real spaces between words, so screening software can read every word.
 
 MORE
-• Keep as many CVs as you like, for different jobs
 • Copy your CV as plain text for job sites
 • Back up your CVs to a file and load them on another device
 • Light and dark mode
 • Works without the internet
 
 YOUR DATA STAYS ON YOUR PHONE
-No account, no tracking. Your CVs are saved only on your device, and your PDF is made on your device.
+No account, no tracking. Your CVs are saved only on your device, and your PDF and ATS score are made on your device.
 
 Developed by Muhammad Zaid Suhail.
 
@@ -48,12 +56,13 @@ Developed by Muhammad Zaid Suhail.
 - Category: Business
 - Contains ads: No
 - In-app purchases: No
-- Privacy policy: https://zaidsuhail82.github.io/element-cv/privacy.html (live once the website is on GitHub Pages)
+- Privacy policy: https://zaidsuhail82.github.io/element-cv/privacy.html 
 - Data safety: the app collects no data and shares no data
 - Target age: 18 and over
 - Content rating: answer No to every question in the questionnaire
 
-## Images in this folder
-- App icon (512 x 512): ../www/icons/ is for the app. Upload element-cv-icon-512.png from this folder.
+## Images and video in this folder
+- App icon (512 x 512): element-cv-icon-512.png
 - Feature graphic (1024 x 500): feature-graphic-1024x500.png
-- Phone screenshots (1080 x 1920): phone-1-templates.png to phone-5-new-look.png
+- Phone screenshots (1080 x 1920), in this order: phone-1-my-cvs.png, phone-2-templates.png, phone-3-edit.png, phone-4-preview.png, phone-5-design.png, phone-6-ats-checker.png
+- Promo video (1080 x 1920): element-cv-phone-promo.mp4. Play only takes a YouTube link, so upload it to YouTube first and paste the link in the Play Console.
