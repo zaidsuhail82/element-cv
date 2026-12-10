@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump VERSION when files change.
-const VERSION = 'element-cv-9';
+const VERSION = 'element-cv-10';
 const CORE = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'data/templates.json', 'fonts/ui/LeagueGothic.woff2', 'icons/icon-192.png', 'icons/favicon-64.png', 'vendor/jspdf.umd.min.js', 'fonts/Inter-400.ttf', 'fonts/Inter-400i.ttf', 'fonts/Inter-500.ttf', 'fonts/Inter-500i.ttf', 'fonts/Inter-600.ttf', 'fonts/Inter-600i.ttf', 'fonts/Inter-700.ttf', 'fonts/Inter-700i.ttf', 'fonts/Inter-800.ttf', 'fonts/Inter-800i.ttf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
